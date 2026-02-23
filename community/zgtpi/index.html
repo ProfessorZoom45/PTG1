@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZGTPI — Zoom Gaming Teen Programming Initiative</title>
+  <style>
+    :root{--ptg-bg:#0a0a0f;--ptg-surface:#13131f;--ptg-surface2:#1c1c2e;--ptg-border:#2a2a4a;--ptg-gold:#d4af37;--ptg-gold-light:#f0d060;--ptg-blue:#4fc3f7;--ptg-green:#4caf50;--ptg-red:#f44336;--ptg-purple:#7c4dff;--ptg-text:#e8e8f0;--ptg-text-dim:#8888aa;--ptg-radius:10px;--ptg-glow:0 0 20px rgba(212,175,55,0.25);--ptg-glow-g:0 0 20px rgba(76,175,80,0.25);}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--ptg-bg);color:var(--ptg-text);font-family:'Segoe UI',Inter,system-ui,sans-serif;min-height:100vh;line-height:1.7;}
+    nav{background:linear-gradient(135deg,var(--ptg-surface),var(--ptg-surface2));border-bottom:2px solid var(--ptg-gold);padding:0 24px;display:flex;align-items:center;height:60px;position:sticky;top:0;z-index:100;}
+    .nav-logo{color:var(--ptg-gold);font-weight:bold;letter-spacing:3px;text-decoration:none;font-size:1.1rem;margin-right:28px;}
+    .nav-links{display:flex;gap:4px;overflow-x:auto;}
+    .nav-link{color:var(--ptg-text-dim);text-decoration:none;font-size:0.85rem;padding:6px 12px;border-radius:6px;transition:all 0.2s;white-space:nowrap;}
+    .nav-link:hover,.nav-link.active{background:rgba(212,175,55,0.12);color:var(--ptg-gold);}
+    nav .nav-cta{background:var(--ptg-gold);color:#000;font-weight:bold;padding:7px 16px;border-radius:6px;text-decoration:none;font-size:0.82rem;margin-left:auto;flex-shrink:0;}
+    /* Hero */
+    .hero{background:linear-gradient(160deg,#080f08,#0d1f0d 50%,#1a2a1a 100%);padding:80px 24px;text-align:center;border-bottom:1px solid var(--ptg-border);position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(76,175,80,0.1) 0%,transparent 70%);}
+    .zgtpi-logo{font-size:3rem;margin-bottom:16px;}
+    .hero-eyebrow{font-size:0.72rem;color:var(--ptg-green);letter-spacing:4px;text-transform:uppercase;margin-bottom:12px;}
+    .hero h1{font-size:clamp(1.6rem,4vw,2.8rem);font-weight:900;margin-bottom:8px;}
+    .hero h1 .green{color:var(--ptg-green);}
+    .hero .program-full-name{font-size:clamp(0.85rem,2vw,1.1rem);color:var(--ptg-text-dim);margin-bottom:20px;}
+    .hero p{color:var(--ptg-text-dim);font-size:1rem;max-width:640px;margin:0 auto 28px;}
+    .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+    .btn{display:inline-block;padding:11px 22px;border-radius:8px;border:1px solid var(--ptg-border);background:var(--ptg-surface2);color:var(--ptg-text);text-decoration:none;font-size:0.9rem;transition:all 0.2s;}
+    .btn-green{background:var(--ptg-green);color:#000;font-weight:bold;border-color:var(--ptg-green);}
+    .btn-green:hover{background:#66bb6a;box-shadow:var(--ptg-glow-g);}
+    .btn-outline{background:transparent;border-color:var(--ptg-green);color:var(--ptg-green);}
+    .btn-outline:hover{background:rgba(76,175,80,0.1);}
+    /* Sections */
+    .section{padding:60px 24px;max-width:1100px;margin:0 auto;}
+    .section-label{font-size:0.72rem;color:var(--ptg-green);letter-spacing:4px;text-transform:uppercase;margin-bottom:10px;}
+    .section-title{font-size:clamp(1.4rem,3vw,2.1rem);font-weight:800;margin-bottom:12px;}
+    .section-desc{color:var(--ptg-text-dim);font-size:0.95rem;max-width:700px;margin-bottom:36px;}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:28px;align-items:start;}
+    .card{background:var(--ptg-surface);border:1px solid var(--ptg-border);border-radius:var(--ptg-radius);padding:24px;transition:all 0.2s;}
+    .card:hover{border-color:var(--ptg-green);box-shadow:var(--ptg-glow-g);}
+    /* Phase track */
+    .phase-track{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border:1px solid var(--ptg-border);border-radius:var(--ptg-radius);overflow:hidden;margin-bottom:40px;}
+    .phase-step{background:var(--ptg-surface);padding:20px;border-right:1px solid var(--ptg-border);}
+    .phase-step:last-child{border-right:none;}
+    .phase-step.current{background:rgba(76,175,80,0.08);border-top:3px solid var(--ptg-green);}
+    .phase-num{font-size:0.7rem;color:var(--ptg-text-dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+    .phase-title{font-weight:700;margin-bottom:6px;font-size:0.95rem;}
+    .phase-desc{font-size:0.82rem;color:var(--ptg-text-dim);}
+    /* Curriculum */
+    .curriculum-list{list-style:none;}
+    .curr-item{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--ptg-border);align-items:start;}
+    .curr-item:last-child{border-bottom:none;}
+    .curr-num{width:36px;height:36px;border-radius:50%;background:rgba(76,175,80,0.15);border:1px solid rgba(76,175,80,0.3);display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:bold;color:var(--ptg-green);}
+    .curr-info h4{font-weight:600;margin-bottom:4px;font-size:0.92rem;}
+    .curr-info p{font-size:0.83rem;color:var(--ptg-text-dim);}
+    .curr-info .tech{font-size:0.72rem;color:var(--ptg-green);margin-top:4px;}
+    /* Stats */
+    .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:40px;}
+    .stat-box{background:var(--ptg-surface);border:1px solid var(--ptg-border);border-radius:var(--ptg-radius);padding:20px;text-align:center;}
+    .stat-box.highlight{border-color:rgba(76,175,80,0.4);}
+    .stat-num{font-size:2rem;font-weight:900;color:var(--ptg-green);display:block;}
+    .stat-lbl{font-size:0.8rem;color:var(--ptg-text-dim);margin-top:4px;}
+    /* Eligibility */
+    .elig-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+    .elig-yes,.elig-no{background:var(--ptg-surface);border:1px solid var(--ptg-border);border-radius:var(--ptg-radius);padding:20px;}
+    .elig-yes{border-top:3px solid var(--ptg-green);}
+    .elig-no{border-top:3px solid var(--ptg-red);}
+    .elig-yes h4{color:var(--ptg-green);margin-bottom:10px;}
+    .elig-no h4{color:var(--ptg-red);margin-bottom:10px;}
+    .elig-list{list-style:none;}
+    .elig-list li{font-size:0.88rem;color:var(--ptg-text-dim);padding:4px 0;display:flex;gap:8px;}
+    .elig-list .check{color:var(--ptg-green);}
+    .elig-list .cross{color:var(--ptg-red);}
+    /* Enroll CTA */
+    .enroll-cta{background:linear-gradient(135deg,rgba(76,175,80,0.12),rgba(76,175,80,0.04));border:1px solid rgba(76,175,80,0.3);border-radius:var(--ptg-radius);padding:36px;text-align:center;margin-top:40px;}
+    .enroll-cta h2{font-size:1.8rem;margin-bottom:12px;}
+    .enroll-cta p{color:var(--ptg-text-dim);margin-bottom:24px;max-width:500px;margin-left:auto;margin-right:auto;}
+    footer{background:var(--ptg-surface);border-top:1px solid var(--ptg-border);padding:40px 24px;margin-top:60px;}
+    .footer-bottom{text-align:center;color:var(--ptg-text-dim);font-size:0.8rem;padding-top:20px;max-width:1100px;margin:0 auto;}
+    @media(max-width:768px){.nav-links{display:none;}.elig-grid{grid-template-columns:1fr;};}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">PTG</a>
+  <div class="nav-links">
+    <a href="/index.html" class="nav-link">Home</a>
+    <a href="/about/" class="nav-link">About</a>
+    <a href="/events/" class="nav-link">Events</a>
+    <a href="/card-game/" class="nav-link">Card Game</a>
+    <a href="/community/zgtpi/" class="nav-link active">ZGTPI</a>
+    <a href="/contact/" class="nav-link">Contact</a>
+  </div>
+  <a href="/contact/" class="nav-cta">Enroll Now</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="zgtpi-logo">&#127891;</div>
+  <div class="hero-eyebrow">PTG Community Program</div>
+  <h1><span class="green">ZGTPI</span></h1>
+  <div class="program-full-name">Zoom Gaming Teen Programming Initiative</div>
+  <p>A formal program under Perfect Timing Gaming that empowers teens ages 13–19 to learn programming, game design, and creative problem-solving — all through the lens of building a real card game.</p>
+  <div class="hero-actions">
+    <a href="/contact/" class="btn btn-green">Apply Now — It's Free</a>
+    <a href="#curriculum" class="btn btn-outline">See Curriculum</a>
+    <a href="#about-program" class="btn">About the Program</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="section">
+  <div class="stats-row">
+    <div class="stat-box highlight"><span class="stat-num">Free</span><div class="stat-lbl">100% Free for Teens</div></div>
+    <div class="stat-box"><span class="stat-num">13–19</span><div class="stat-lbl">Age Range</div></div>
+    <div class="stat-box"><span class="stat-num">12</span><div class="stat-lbl">Sessions per Cohort</div></div>
+    <div class="stat-box"><span class="stat-num">JS+</span><div class="stat-lbl">Primary Language</div></div>
+  </div>
+</div>
+
+<!-- ABOUT PROGRAM -->
+<div id="about-program" style="background:var(--ptg-surface2);border-top:1px solid var(--ptg-border);border-bottom:1px solid var(--ptg-border);padding:60px 24px;">
+  <div class="section" style="padding:0;">
+    <div class="grid-2">
+      <div>
+        <div class="section-label">About</div>
+        <div class="section-title">What is ZGTPI?</div>
+        <div class="section-desc">The Zoom Gaming Teen Programming Initiative is a formal educational program created and operated by Perfect Timing Gaming. It exists at the intersection of gaming and technology education.</div>
+        <p style="color:var(--ptg-text-dim);margin-bottom:16px;">The core idea is simple: teenagers are already passionate about games. ZGTPI channels that passion into technical skills by having them <strong style="color:var(--ptg-text);">actually build</strong> the games they love. Participants don't just play PTG CLASH — they write the code that makes it work.</p>
+        <p style="color:var(--ptg-text-dim);margin-bottom:16px;">Sessions are held on Zoom (virtual-first) with optional in-person sessions at the PTG lounge. All materials, starter code, and mentorship are provided at no cost to participants.</p>
+        <p style="color:var(--ptg-text-dim);">By the end of the 12-session cohort, each participant will have designed at least one original card, written the JavaScript code to make it function in the game engine, and presented their work at the ZGTPI Showcase Event.</p>
+      </div>
+      <div>
+        <div class="section-label">Origin</div>
+        <div class="section-title">Why We Built This</div>
+        <p style="color:var(--ptg-text-dim);margin-bottom:16px;">PTG was founded on the belief that gaming has always been a gateway to deeper skills. The child who masters a strategy card game is learning probability, resource management, and sequential thinking. The teenager who wants to create their own game is ready to learn programming.</p>
+        <p style="color:var(--ptg-text-dim);margin-bottom:16px;">ZGTPI formalizes that path. It says: "You love this game? Let's build it together." It is the First-Gen Programmer Initiative made real — a structured opportunity for teens who may not have access to CS education otherwise.</p>
+        <div style="background:rgba(76,175,80,0.08);border:1px solid rgba(76,175,80,0.25);border-radius:var(--ptg-radius);padding:18px;margin-top:20px;">
+          <p style="color:var(--ptg-text);font-style:italic;font-size:0.92rem;">"The best way to learn to code is to have something you desperately want to build."</p>
+          <p style="color:var(--ptg-text-dim);font-size:0.8rem;margin-top:6px;">— PTG ZGTPI Program Philosophy</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRAM PHASES -->
+<div class="section">
+  <div class="section-label">Program Structure</div>
+  <div class="section-title">12-Session Cohort Structure</div>
+  <div class="section-desc">Each cohort runs 12 sessions over 6–8 weeks. Sessions are 90 minutes each, held on Zoom with recordings available.</div>
+
+  <div class="phase-track">
+    <div class="phase-step current">
+      <div class="phase-num">Phase 1 — Sessions 1–3</div>
+      <div class="phase-title">Foundations</div>
+      <div class="phase-desc">HTML basics, JavaScript intro, how the PTG card data is structured. Build your first card display page.</div>
+    </div>
+    <div class="phase-step">
+      <div class="phase-num">Phase 2 — Sessions 4–6</div>
+      <div class="phase-title">Game Logic</div>
+      <div class="phase-desc">Functions, conditionals, objects. Understand the game engine. Modify an existing card's effect.</div>
+    </div>
+    <div class="phase-step">
+      <div class="phase-num">Phase 3 — Sessions 7–9</div>
+      <div class="phase-title">Card Design</div>
+      <div class="phase-desc">Design an original card. Write its description. Code its effect into the game engine. Playtest it.</div>
+    </div>
+    <div class="phase-step">
+      <div class="phase-num">Phase 4 — Sessions 10–12</div>
+      <div class="phase-title">Showcase</div>
+      <div class="phase-desc">Polish your card. Build a presentation. Present at the ZGTPI Showcase Event. Receive your card certificate.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CURRICULUM -->
+<div id="curriculum" style="background:var(--ptg-surface2);border-top:1px solid var(--ptg-border);border-bottom:1px solid var(--ptg-border);padding:60px 24px;">
+  <div class="section" style="padding:0;">
+    <div class="section-label">What You'll Learn</div>
+    <div class="section-title">Session-by-Session Curriculum</div>
+    <div class="grid-2">
+      <ul class="curriculum-list">
+        <li class="curr-item">
+          <div class="curr-num">1</div>
+          <div class="curr-info"><h4>Intro to PTG &amp; the Web</h4><p>Tour the PTG site source code. Open browser DevTools. Write your first HTML card display.</p><div class="tech">Tech: HTML, DevTools</div></div>
+        </li>
+        <li class="curr-item">
+          <div class="curr-num">2</div>
+          <div class="curr-info"><h4>JavaScript Fundamentals I</h4><p>Variables, strings, numbers, console.log. Load and display a card from cards.json.</p><div class="tech">Tech: JavaScript, JSON, fetch()</div></div>
+        </li>
+        <li class="curr-item">
+          <div class="curr-num">3</div>
+          <div class="curr-info"><h4>JavaScript Fundamentals II</h4><p>Arrays, objects, loops. Filter the card database by alignment and type.</p><div class="tech">Tech: Array.filter(), for loops</div></div>
+        </li>
+        <li class="curr-item">
+          <div class="curr-num">4</div>
+          <div class="curr-info"><h4>Functions &amp; Events</h4><p>Write functions. Handle button clicks. Build a card search bar from scratch.</p><div class="tech">Tech: Functions, DOM events</div></div>
+        </li>
+        <li class="curr-item">
+          <div class="curr-num">5</div>
+          <div class="curr-info"><h4>Game State &amp; Logic</h4><p>Understand how the game engine tracks player LP, hand, and field. Trace a turn through the code.</p><div class="tech">Tech: Objects, game-engine.js</div></div>
+        </li>
+        <li class="curr-item">
+          <div class="curr-num">6</div>
+          <div class="curr-info"><h4>Chain Resolution Deep Dive</h4><p>How LIFO chains work. Trace an example chain through chain-resolution.js. Discuss Speed rules.</p><div class="tech">Tech: chain-resolution.js, Stacks/LIFO</div></div>
+        </li>
+      </ul>
+      <ul class="curriculum-list">
+        <li class="curr-item">
+          <div class="curr-num">7</div>
+          <div class="curr-info"><h4>Card Design Workshop I</h4><p>What makes a good card? Balance, design principles, alignment, level, ATK/DEF math. Sketch your original card.</p><div class="tech">Tech: Card design theory</div></div>
+        </li>
+        <li class="curr-item">
+          <div class="curr-num">8</div>
+          <div class="curr-info"><h4>Card Design Workshop II</h4><p>Write your card's description text. Add it to cards.csv. Run the csv-to-json script and see it in the database.</p><div class="tech">Tech: CSV, Node.js scripts</div></div>
+        </li>
+        <li class="curr-item">
+          <div class="curr-num">9</div>
+          <div class="curr-info"><h4>Coding Your Card Effect</h4><p>Implement your card's effect in the game engine. Add it to the hot-seat prototype. Playtest it with a partner.</p><div class="tech">Tech: JavaScript, game-engine.js</div></div>
+        </li>
+        <li class="curr-item">
+          <div class="curr-num">10</div>
+          <div class="curr-info"><h4>Bugfixing &amp; Polish</h4><p>Fix bugs in your card implementation. Add proper descriptions. Test edge cases.</p><div class="tech">Tech: Debugging, console.error()</div></div>
+        </li>
+        <li class="curr-item">
+          <div class="curr-num">11</div>
+          <div class="curr-info"><h4>Showcase Preparation</h4><p>Build a 5-minute presentation: what your card does, how you coded it, what you learned, what was hard.</p><div class="tech">Tech: Presentation skills</div></div>
+        </li>
+        <li class="curr-item">
+          <div class="curr-num">12</div>
+          <div class="curr-info"><h4>ZGTPI Showcase Event</h4><p>Present to PTG community members, mentors, and fellow participants. Receive card certificate. Celebrate!</p><div class="tech">Tech: Public speaking, community</div></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ELIGIBILITY -->
+<div class="section">
+  <div class="section-label">Who Can Join</div>
+  <div class="section-title">Eligibility &amp; Requirements</div>
+  <div class="section-desc">ZGTPI is open to all teens. No prior coding experience is required — just curiosity and commitment.</div>
+  <div class="elig-grid">
+    <div class="elig-yes">
+      <h4>&#10003; You Are Eligible</h4>
+      <ul class="elig-list">
+        <li><span class="check">&#10003;</span>Ages 13–19 (as of program start)</li>
+        <li><span class="check">&#10003;</span>No prior coding experience needed</li>
+        <li><span class="check">&#10003;</span>Have access to a computer with internet</li>
+        <li><span class="check">&#10003;</span>Can attend at least 10 of 12 sessions</li>
+        <li><span class="check">&#10003;</span>Interested in games, technology, or creative work</li>
+        <li><span class="check">&#10003;</span>Any location (sessions are on Zoom)</li>
+      </ul>
+    </div>
+    <div class="elig-no">
+      <h4>&#10007; Please Note</h4>
+      <ul class="elig-list">
+        <li><span class="cross">&#10007;</span>Must commit to the full 12-session cohort</li>
+        <li><span class="cross">&#10007;</span>Ages 12 and under — please wait for the next cohort age group</li>
+        <li><span class="cross">&#10007;</span>Adults 20+ — check our other PTG community programs</li>
+        <li><span class="cross">&#10007;</span>Missing more than 2 sessions may require re-enrollment</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ENROLL CTA -->
+<div style="padding:0 24px 60px;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="enroll-cta">
+      <h2>Ready to Build Something Real?</h2>
+      <p>ZGTPI cohorts open for enrollment now. Spots are limited. Applications reviewed on a rolling basis. It is completely free.</p>
+      <a href="/contact/" class="btn btn-green" style="font-size:1rem;padding:14px 32px;">Apply for ZGTPI — Free Enrollment</a>
+      <p style="margin-top:16px;font-size:0.82rem;color:var(--ptg-text-dim);">Questions? Email <a href="mailto:changethewrld@outlook.com" style="color:var(--ptg-green);">changethewrld@outlook.com</a></p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-bottom">&copy; 2026 Perfect Timing Gaming &mdash; Zoom Gaming Teen Programming Initiative (ZGTPI)</div>
+</footer>
+</body>
+</html>

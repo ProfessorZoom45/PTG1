@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Perfect Timing Gaming</title>
+  <link rel="stylesheet" href="/assets/css/ptg-tokens.css">
+  <script src="/assets/js/ptg-auth.js" defer></script>
+</head>
+<body>
+<nav id="ptg-nav">
+  <a href="/index.html" class="ptg-logo">PTG</a>
+  <div class="ptg-nav-links">
+    <a href="/index.html"          class="ptg-nav-link">Home</a>
+    <a href="/ourstory.html"       class="ptg-nav-link">Our Story</a>
+    <a href="/events/index.html"   class="ptg-nav-link">Events</a>
+    <a href="/programs/index.html" class="ptg-nav-link">Programs</a>
+    <a href="/surveys/gaming-survey.html" class="ptg-nav-link">Survey</a>
+    <a href="/contact.html"        class="ptg-nav-link">Contact</a>
+  </div>
+  <a href="/members-login.html" class="ptg-nav-cta" id="ptg-login-btn">Sign In</a>
+  <button onclick="ptgLogout()" class="ptg-nav-cta btn-red" id="ptg-logout-btn" style="display:none;border:none;cursor:pointer;">Sign Out</button>
+</nav>
+<div style="min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;padding:24px;">
+  <div style="background:var(--ptg-surface);border:2px solid var(--ptg-gold);border-radius:var(--ptg-radius);padding:36px;max-width:420px;width:100%;box-shadow:var(--ptg-glow);">
+    <div style="text-align:center;margin-bottom:24px;">
+      <div style="font-size:2rem;margin-bottom:8px;">&#128272;</div>
+      <h1 style="font-size:1.4rem;margin-bottom:6px;">Member Sign In</h1>
+      <p style="color:var(--ptg-text-dim);font-size:0.85rem;">Enter your credentials to access the PTG member area.</p>
+    </div>
+    <form id="login-form" onsubmit="handleLogin(event)">
+      <div class="ptg-form-group">
+        <label>Username or Email</label>
+        <input class="ptg-input" type="text" id="login-user" placeholder="username or email" required autocomplete="username">
+      </div>
+      <div class="ptg-form-group">
+        <label>Password</label>
+        <input class="ptg-input" type="password" id="login-pass" placeholder="password" required autocomplete="current-password">
+      </div>
+      <div class="ptg-form-group" style="display:flex;align-items:flex-start;gap:10px;">
+        <input type="checkbox" id="rules-agree" required style="margin-top:4px;accent-color:var(--ptg-gold);width:16px;height:16px;flex-shrink:0;">
+        <label for="rules-agree" style="font-size:0.82rem;color:var(--ptg-text-dim);cursor:pointer;">
+          I have read and agree to the <a href="/rules.html" style="color:var(--ptg-gold);">PTG Rules</a> and
+          <a href="/rulesforus.html" style="color:var(--ptg-gold);">Rules For Us</a>.
+        </label>
+      </div>
+      <div id="turnstile-container" style="margin-bottom:16px;min-height:65px;background:var(--ptg-surface2);border:1px solid var(--ptg-border);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--ptg-text-dim);font-size:0.8rem;">
+        &#128274; Cloudflare Turnstile loads here
+      </div>
+      <div id="login-error" class="ptg-alert alert-error" style="display:none;"></div>
+      <button type="submit" class="btn btn-gold btn-block btn-lg">Sign In</button>
+    </form>
+    <p style="text-align:center;margin-top:16px;font-size:0.8rem;color:var(--ptg-text-dim);">
+      Not a member? <a href="/contact.html" style="color:var(--ptg-gold);">Contact us to join</a>
+    </p>
+  </div>
+</div>
+<script>
+function handleLogin(e) {
+  e.preventDefault();
+  const err = document.getElementById('login-error');
+  err.style.display = 'none';
+  // TODO: Replace with real Cloudflare Worker auth endpoint
+  // POST /auth/login  { username, password, turnstile_token }
+  // On success: PTGAuth.setSession({ username, role, token }) then redirect
+  const u = document.getElementById('login-user').value;
+  // Demo: simulate login
+  PTGAuth.setSession({ username: u, role: 'member', token: 'demo' });
+  const params = new URLSearchParams(window.location.search);
+  window.location.href = params.get('next') || '/members/index.html';
+}
+</script><footer id="ptg-footer">
+  <div class="ptg-footer-grid">
+    <div class="ptg-footer-col"><h4>PTG</h4>
+      <p style="font-size:0.8rem;color:var(--ptg-text-dim);line-height:1.5;">Perfect Timing Gaming — community-first.</p>
+      <p style="font-size:0.75rem;color:var(--ptg-text-muted);margin-top:6px;">Logged in as: <span id="ptg-footer-user" style="display:none;color:var(--ptg-gold);"></span></p>
+    </div>
+    <div class="ptg-footer-col"><h4>Public</h4>
+      <a href="/index.html">Home</a><a href="/ourstory.html">Our Story</a>
+      <a href="/rules.html">Rules</a><a href="/sponsors.html">Sponsors</a>
+      <a href="/contact.html">Contact</a><a href="/sitemap.html">Site Map</a>
+    </div>
+    <div class="ptg-footer-col"><h4>Programs</h4>
+      <a href="/programs/index.html">All Programs</a>
+      <a href="/programs/youth.html">Youth</a>
+      <a href="/programs/tournaments.html">Tournaments</a>
+      <a href="/programs/learning.html">Learning</a>
+      <a href="/programs/repair.html">Repair</a>
+    </div>
+    <div class="ptg-footer-col"><h4>Legal</h4>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/accessibility.html">Accessibility</a>
+    </div>
+  </div>
+  <div class="ptg-footer-bottom">&copy; 2026 Perfect Timing Gaming &mdash; <a href="mailto:changethewrld@outlook.com" style="color:var(--ptg-text-muted);">changethewrld@outlook.com</a></div>
+</footer>
+
+</body>
+</html>

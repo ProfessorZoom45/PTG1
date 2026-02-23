@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PTG — Perfect Timing Gaming</title>
+  <!-- Shared PTG Design System -->
+  <style>
+    /* ════════════════════════════════════════════
+       PTG DESIGN SYSTEM v2.0 — Base Template
+       All pages inherit from this system
+    ════════════════════════════════════════════ */
+    :root {
+      --ptg-bg:         #0a0a0f;
+      --ptg-surface:    #13131f;
+      --ptg-surface2:   #1c1c2e;
+      --ptg-border:     #2a2a4a;
+      --ptg-gold:       #d4af37;
+      --ptg-gold-light: #f0d060;
+      --ptg-blue:       #4fc3f7;
+      --ptg-green:      #4caf50;
+      --ptg-red:        #f44336;
+      --ptg-purple:     #7c4dff;
+      --ptg-text:       #e8e8f0;
+      --ptg-text-dim:   #8888aa;
+      --ptg-font-head:  'Press Start 2P', monospace;
+      --ptg-font-body:  'Segoe UI', Inter, system-ui, sans-serif;
+      --ptg-radius:     10px;
+      --ptg-glow:       0 0 20px rgba(212,175,55,0.25);
+      --ptg-max-width:  1200px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--ptg-bg);
+      color: var(--ptg-text);
+      font-family: var(--ptg-font-body);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    #ptg-nav {
+      background: linear-gradient(135deg, var(--ptg-surface), var(--ptg-surface2));
+      border-bottom: 2px solid var(--ptg-gold);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--ptg-glow);
+    }
+    .nav-logo {
+      font-size: 1rem;
+      color: var(--ptg-gold);
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-decoration: none;
+      margin-right: 32px;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+      overflow-x: auto;
+    }
+    .nav-link {
+      color: var(--ptg-text-dim);
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: rgba(212,175,55,0.12);
+      color: var(--ptg-gold);
+    }
+    .nav-cta {
+      background: var(--ptg-gold);
+      color: #000;
+      font-weight: bold;
+      padding: 7px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      margin-left: 12px;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .nav-cta:hover { background: var(--ptg-gold-light); box-shadow: var(--ptg-glow); }
+
+    /* ── HERO BANNER ── */
+    .ptg-hero {
+      background: linear-gradient(160deg, #0d0d1f 0%, #1a1a3a 60%, #0d0d1f 100%);
+      border-bottom: 1px solid var(--ptg-border);
+      padding: 80px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .ptg-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(212,175,55,0.08) 0%, transparent 70%);
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      color: var(--ptg-gold);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-size: clamp(1.8rem, 5vw, 3.5rem);
+      color: #fff;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero-title .gold { color: var(--ptg-gold); }
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 2vw, 1.2rem);
+      color: var(--ptg-text-dim);
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 8px;
+      border: 1px solid var(--ptg-border);
+      background: var(--ptg-surface2);
+      color: var(--ptg-text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--ptg-gold); color: var(--ptg-gold); }
+    .btn-primary { background: var(--ptg-gold); color: #000; font-weight: bold; border-color: var(--ptg-gold); }
+    .btn-primary:hover { background: var(--ptg-gold-light); color: #000; box-shadow: var(--ptg-glow); }
+    .btn-outline { background: transparent; border-color: var(--ptg-gold); color: var(--ptg-gold); }
+    .btn-outline:hover { background: rgba(212,175,55,0.1); }
+
+    /* ── CONTAINER ── */
+    .ptg-container { max-width: var(--ptg-max-width); margin: 0 auto; padding: 0 24px; }
+    .ptg-section { padding: 60px 24px; max-width: var(--ptg-max-width); margin: 0 auto; }
+
+    /* ── SECTION HEADING ── */
+    .section-label {
+      font-size: 0.72rem;
+      color: var(--ptg-gold);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .section-title { font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 12px; }
+    .section-desc { color: var(--ptg-text-dim); max-width: 600px; margin-bottom: 36px; font-size: 1rem; }
+
+    /* ── CARD GRID ── */
+    .ptg-grid { display: grid; gap: 20px; }
+    .ptg-grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .ptg-grid-2 { grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); }
+    .ptg-grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+    .ptg-card {
+      background: var(--ptg-surface);
+      border: 1px solid var(--ptg-border);
+      border-radius: var(--ptg-radius);
+      padding: 24px;
+      transition: all 0.2s;
+    }
+    .ptg-card:hover { border-color: var(--ptg-gold); box-shadow: var(--ptg-glow); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    #ptg-footer {
+      background: var(--ptg-surface);
+      border-top: 1px solid var(--ptg-border);
+      padding: 40px 24px;
+      margin-top: auto;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+      max-width: var(--ptg-max-width);
+      margin: 0 auto 32px;
+    }
+    .footer-col h4 { color: var(--ptg-gold); font-size: 0.85rem; margin-bottom: 14px; letter-spacing: 1px; }
+    .footer-col a { display: block; color: var(--ptg-text-dim); text-decoration: none; font-size: 0.85rem; margin-bottom: 8px; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--ptg-text); }
+    .footer-bottom { text-align: center; color: var(--ptg-text-dim); font-size: 0.8rem; border-top: 1px solid var(--ptg-border); padding-top: 20px; max-width: var(--ptg-max-width); margin: 0 auto; }
+
+    /* ── UTILITIES ── */
+    .text-gold { color: var(--ptg-gold); }
+    .text-dim  { color: var(--ptg-text-dim); }
+    .text-center { text-align: center; }
+    .mb-4  { margin-bottom: 16px; }
+    .mb-8  { margin-bottom: 32px; }
+    .mt-4  { margin-top: 16px; }
+    .mt-8  { margin-top: 32px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      background: rgba(212,175,55,0.15);
+      color: var(--ptg-gold);
+      border: 1px solid rgba(212,175,55,0.3);
+    }
+    .badge-blue   { background: rgba(79,195,247,0.15); color: var(--ptg-blue); border-color: rgba(79,195,247,0.3); }
+    .badge-green  { background: rgba(76,175,80,0.15);  color: var(--ptg-green); border-color: rgba(76,175,80,0.3); }
+    .badge-purple { background: rgba(124,77,255,0.15); color: var(--ptg-purple); border-color: rgba(124,77,255,0.3); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .ptg-hero { padding: 50px 16px; }
+      .ptg-section { padding: 40px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION — SHARED ACROSS ALL PAGES -->
+<nav id="ptg-nav">
+  <a href="/" class="nav-logo">PTG</a>
+  <div class="nav-links">
+    <a href="/index.html"          class="nav-link">Home</a>
+    <a href="/about/"              class="nav-link">About</a>
+    <a href="/lounge.html"         class="nav-link">Lounge</a>
+    <a href="/services.html"       class="nav-link">Services</a>
+    <a href="/events/"             class="nav-link">Events</a>
+    <a href="/card-game/"          class="nav-link">Card Game</a>
+    <a href="/apps/"               class="nav-link">Apps</a>
+    <a href="/community/zgtpi/"    class="nav-link">ZGTPI</a>
+    <a href="/member-portal/"      class="nav-link">Members</a>
+    <a href="/shop/"               class="nav-link">Shop</a>
+    <a href="/contact/"            class="nav-link">Contact</a>
+  </div>
+  <a href="/signin.html" class="nav-cta">Sign In</a>
+</nav>
+
+<!-- PAGE CONTENT GOES BETWEEN NAV AND FOOTER -->
+
+<!-- FOOTER — SHARED ACROSS ALL PAGES -->
+<footer id="ptg-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>PTG</h4>
+      <p style="font-size:0.82rem;color:var(--ptg-text-dim);line-height:1.5;">Perfect Timing Gaming — a community-first gaming lounge for everyone.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="/about/">About PTG</a>
+      <a href="/lounge.html">The Lounge</a>
+      <a href="/events/">Events</a>
+      <a href="/shop/">Shop</a>
+    </div>
+    <div class="footer-col">
+      <h4>Play</h4>
+      <a href="/card-game/">PTG Card Game</a>
+      <a href="/card-game/prototype/hotseat.html">Hot-Seat Play</a>
+      <a href="/apps/role-quiz/">Role Quiz</a>
+      <a href="/gaming-survey/">Gaming Survey</a>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <a href="/community/zgtpi/">ZGTPI Program</a>
+      <a href="/member-portal/">Member Portal</a>
+      <a href="/contact/">Contact Us</a>
+      <a href="/signin.html">Sign In</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Perfect Timing Gaming. All rights reserved. |
+    <a href="/contact/" style="color:var(--ptg-text-dim);">changethewrld@outlook.com</a>
+  </div>
+</footer>
+
+</body>
+</html>

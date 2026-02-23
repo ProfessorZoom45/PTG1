@@ -1,0 +1,112 @@
+card_id,name,set,set_number,variant,image_path,alignment,group_kind,type,level,attack,defense,description
+CBB-001,Pixel Warrior,CBB,CBB-001,,/card-game/assets/images/cards/CBB/CBB-001.png,Light,Normal Monster,Monster,3,1200,1000,A brave warrior from the digital frontier. Protects allies with unwavering resolve.
+CBB-001,Pixel Warrior,CBB,CBB-001,(1),/card-game/assets/images/cards/CBB(1)/CBB-001.png,Light,Normal Monster,Monster,3,1200,1000,A brave warrior from the digital frontier. Protects allies with unwavering resolve.
+CBB-002,Byte Mage,CBB,CBB-002,,/card-game/assets/images/cards/CBB/CBB-002.png,light,Effect Monster,Monster,4,1600,1200,When summoned: draw 1 card. If this card attacks directly: you may discard 1 card.
+CBB-002,Byte Mage,CBB,CBB-002,(1),/card-game/assets/images/cards/CBB(1)/CBB-002.png,light,Effect Monster,Monster,4,1600,1200,When summoned: draw 1 card. If this card attacks directly: you may discard 1 card.
+CBB-003,Data Shield,CBB,CBB-003,,/card-game/assets/images/cards/CBB/CBB-003.png,Neutral,Normal Trap,Trap,,,,"Activate when an opponent's monster declares an attack. Negate the attack and end the Battle Phase."
+CBB-003,Data Shield,CBB,CBB-003,(1),/card-game/assets/images/cards/CBB(1)/CBB-003.png,Neutral,Normal Trap,Trap,,,,"Activate when an opponent's monster declares an attack. Negate the attack and end the Battle Phase."
+CBB-004,Code Rush,CBB,CBB-004,,/card-game/assets/images/cards/CBB/CBB-004.png,Neutral,Normal Spell,Spell,,,,Draw 2 cards. Then discard 1 card from your hand.
+CBB-004,Code Rush,CBB,CBB-004,(1),/card-game/assets/images/cards/CBB(1)/CBB-004.png,Neutral,Normal Spell,Spell,,,,Draw 2 cards. Then discard 1 card from your hand.
+CBB-005,Firewall Guardian,CBB,CBB-005,,/card-game/assets/images/cards/CBB/CBB-005.png,LIGHT,Effect Monster,Monster,5,2100,1800,This card cannot be destroyed by card effects. Once per turn: target 1 Spell/Trap on the field and destroy it.
+CBB-005,Firewall Guardian,CBB,CBB-005,(1),/card-game/assets/images/cards/CBB(1)/CBB-005.png,LIGHT,Effect Monster,Monster,5,2100,1800,This card cannot be destroyed by card effects. Once per turn: target 1 Spell/Trap on the field and destroy it.
+CBB-006,Binary Beast,CBB,CBB-006,,/card-game/assets/images/cards/CBB/CBB-006.png,DARK,Normal Monster,Monster,4,1800,1400,
+CBB-006,Binary Beast,CBB,CBB-006,(1),/card-game/assets/images/cards/CBB(1)/CBB-006.png,DARK,Normal Monster,Monster,4,1800,1400,
+CBB-007,Sync Strike,CBB,CBB-007,,/card-game/assets/images/cards/CBB/CBB-007.png,Neutral,Quick Spell,Spell,,,,During your opponent's turn: target 1 monster your opponent controls. It loses 500 ATK until end of turn.
+CBB-007,Sync Strike,CBB,CBB-007,(1),/card-game/assets/images/cards/CBB(1)/CBB-007.png,Neutral,Quick Spell,Spell,,,,During your opponent's turn: target 1 monster your opponent controls. It loses 500 ATK until end of turn.
+CBB-008,Kernel Construct,CBB,CBB-008,,/card-game/assets/images/cards/CBB/CBB-008.png,Light,Fusion Monster,Monster,6,2400,2000,Must be Fusion Summoned. Pixel Warrior + Byte Mage. When this card is Fusion Summoned: draw 2 cards.
+CBB-009,Loop Sprite,CBB,CBB-009,,/card-game/assets/images/cards/CBB/CBB-009.png,Light,Effect Monster,Monster,2,600,800,Once per turn: you may place 1 Loop Counter on this card. When this card has 3 Loop Counters: destroy it and draw 3 cards.
+CBB-009,Loop Sprite,CBB,CBB-009,(1),/card-game/assets/images/cards/CBB(1)/CBB-009.png,Light,Effect Monster,Monster,2,600,800,Once per turn: you may place 1 Loop Counter on this card. When this card has 3 Loop Counters: destroy it and draw 3 cards.
+CBB-010,Error Handler,CBB,CBB-010,,/card-game/assets/images/cards/CBB/CBB-010.png,Neutral,Counter Trap,Trap,,,,"When a card effect is activated: negate that effect and destroy that card."
+CBB-010,Error Handler,CBB,CBB-010,(1),/card-game/assets/images/cards/CBB(1)/CBB-010.png,Neutral,Counter Trap,Trap,,,,"When a card effect is activated: negate that effect and destroy that card."
+CBB-011,Pixel Knight,CBB,CBB-011,,/card-game/assets/images/cards/CBB/CBB-011.png,Light,Normal Monster,Monster,3,1400,1000,A knight forged from pure code. Stands guard at the gates of the digital realm.
+CBB-012,Data Drone,CBB,CBB-012,,/card-game/assets/images/cards/CBB/CBB-012.png,Neutral,Effect Monster,Monster,2,800,600,When this card is sent to the Graveyard: add 1 Normal Spell from your deck to your hand.
+CBB-013,Overclock,CBB,CBB-013,,/card-game/assets/images/cards/CBB/CBB-013.png,Fire,Quick Spell,Spell,,,,Target 1 monster you control. It gains 800 ATK until end of turn. During the End Phase: destroy it.
+CBB-014,Backup Protocol,CBB,CBB-014,,/card-game/assets/images/cards/CBB/CBB-014.png,Neutral,Continuous Trap,Trap,,,,Once per turn during your opponent's turn: you may discard 1 card to negate 1 attack.
+CBB-015,Pixel Dragon,CBB,CBB-015,,/card-game/assets/images/cards/CBB/CBB-015.png,Light,Boss Monster,Monster,8,2800,2200,Cannot be Normal Summoned. Special Summon by tributing 3 Pixel monsters. When summoned: destroy all opponent's monsters.
+CBB-016,Cache Clear,CBB,CBB-016,,/card-game/assets/images/cards/CBB/CBB-016.png,Neutral,Normal Spell,Spell,,,,Shuffle up to 3 cards from your Graveyard back into your deck. Draw 1 card.
+CBB-017,Network Node,CBB,CBB-017,,/card-game/assets/images/cards/CBB/CBB-017.png,Neutral,Field Spell,Spell,,,,All Cyber-type monsters gain 200 ATK and DEF. Once per turn: you may search your deck for 1 Cyber-type monster and add it to your hand.
+CBB-018,Packet Thief,CBB,CBB-018,,/card-game/assets/images/cards/CBB/CBB-018.png,Dark,Effect Monster,Monster,3,1300,900,When this card destroys an opponent's monster by battle: look at your opponent's hand and discard 1 card from it.
+CBB-019,Compression Wave,CBB,CBB-019,,/card-game/assets/images/cards/CBB/CBB-019.png,Neutral,Normal Trap,Trap,,,,"Activate when your opponent activates a Spell card. Negate its activation and send it to the Graveyard."
+CBB-020,Digital Sage,CBB,CBB-020,,/card-game/assets/images/cards/CBB/CBB-020.png,Light,Effect Monster,Monster,4,1500,1700,During your Main Phase: you may reveal 1 Spell card in your hand. If you do: this card gains 600 ATK until end of turn.
+CC1-001,Void Stalker,CC1,CC1-001,,/card-game/assets/images/cards/CC1/CC1-001.png,Dark,Effect Monster,Monster,4,1700,1200,When this card is Normal Summoned: you may special summon 1 Void-type monster from your hand.
+CC1-001,Void Stalker,CC1,CC1-001,(1),/card-game/assets/images/cards/CC1(1)/CC1-001.png,Dark,Effect Monster,Monster,4,1700,1200,When this card is Normal Summoned: you may special summon 1 Void-type monster from your hand.
+CC1-002,Flame Dancer,CC1,CC1-002,,/card-game/assets/images/cards/CC1/CC1-002.png,Fire,Effect Monster,Monster,3,1400,800,Once per turn: inflict 300 damage to your opponent for each Fire-type monster you control.
+CC1-002,Flame Dancer,CC1,CC1-002,(1),/card-game/assets/images/cards/CC1(1)/CC1-002.png,Fire,Effect Monster,Monster,3,1400,800,Once per turn: inflict 300 damage to your opponent for each Fire-type monster you control.
+CC1-003,Tide Turner,CC1,CC1-003,,/card-game/assets/images/cards/CC1/CC1-003.png,Water,Effect Monster,Monster,4,1600,1800,At the start of your opponent's Battle Phase: you may switch this card to Defense Position. It cannot be destroyed by battle this turn.
+CC1-003,Tide Turner,CC1,CC1-003,(1),/card-game/assets/images/cards/CC1(1)/CC1-003.png,Water,Effect Monster,Monster,4,1600,1800,At the start of your opponent's Battle Phase: you may switch this card to Defense Position. It cannot be destroyed by battle this turn.
+CC1-004,Stone Sentinel,CC1,CC1-004,,/card-game/assets/images/cards/CC1/CC1-004.png,Earth,Normal Monster,Monster,5,2000,2200,An ancient guardian carved from living stone. Immovable in battle.
+CC1-004,Stone Sentinel,CC1,CC1-004,(1),/card-game/assets/images/cards/CC1(1)/CC1-004.png,Earth,Normal Monster,Monster,5,2000,2200,An ancient guardian carved from living stone. Immovable in battle.
+CC1-005,Gale Striker,CC1,CC1-005,,/card-game/assets/images/cards/CC1/CC1-005.png,Wind,Effect Monster,Monster,4,1900,1100,This card can attack twice per turn. If it attacks twice: it cannot attack your opponent directly.
+CC1-005,Gale Striker,CC1,CC1-005,(1),/card-game/assets/images/cards/CC1(1)/CC1-005.png,Wind,Effect Monster,Monster,4,1900,1100,This card can attack twice per turn. If it attacks twice: it cannot attack your opponent directly.
+CC1-006,Soul Burn,CC1,CC1-006,,/card-game/assets/images/cards/CC1/CC1-006.png,Dark,Normal Spell,Spell,,,,Pay 500 LP: destroy 1 monster on the field.
+CC1-006,Soul Burn,CC1,CC1-006,(1),/card-game/assets/images/cards/CC1(1)/CC1-006.png,Dark,Normal Spell,Spell,,,,Pay 500 LP: destroy 1 monster on the field.
+CC1-007,Healing Springs,CC1,CC1-007,,/card-game/assets/images/cards/CC1/CC1-007.png,Water,Continuous Spell,Spell,,,,During each of your Standby Phases: gain 200 LP for each Water-type monster you control.
+CC1-008,Tornado Slash,CC1,CC1-008,,/card-game/assets/images/cards/CC1/CC1-008.png,Wind,Quick Spell,Spell,,,,Target 1 monster your opponent controls. Destroy it if its DEF is lower than this card's ATK... wait — destroy it if its DEF is 1500 or less.
+CC1-009,Earthquake Field,CC1,CC1-009,,/card-game/assets/images/cards/CC1/CC1-009.png,Earth,Field Spell,Spell,,,,All Earth-type monsters gain 300 ATK. All non-Earth monsters lose 200 DEF.
+CC1-010,Null Zone,CC1,CC1-010,,/card-game/assets/images/cards/CC1/CC1-010.png,Void,Field Spell,Spell,,,,Once per turn: you may banish 1 card from either player's Graveyard. All banished cards cannot be retrieved.
+CC1-011,Inferno Fusion,CC1,CC1-011,,/card-game/assets/images/cards/CC1/CC1-011.png,Fire,Normal Spell,Spell,,,,Fusion Summon 1 Fire Fusion Monster using monsters from your hand or field.
+CC1-012,Ember Drake,CC1,CC1-012,,/card-game/assets/images/cards/CC1/CC1-012.png,Fire,Fusion Monster,Monster,6,2300,1800,Flame Dancer + any Fire monster. When this card battles: it gains 200 ATK for each Fire-type monster in your Graveyard.
+CC1-013,Abyssal Leviathan,CC1,CC1-013,,/card-game/assets/images/cards/CC1/CC1-013.png,Water,Fusion Monster,Monster,7,2600,2400,Tide Turner + Stone Sentinel. Cannot be targeted by opponent's card effects.
+CC1-014,Storm Titan,CC1,CC1-014,,/card-game/assets/images/cards/CC1/CC1-014.png,Wind,Boss Monster,Monster,8,2900,2100,Cannot be Normal Summoned. Tribute 2 Wind monsters. When summoned: all opponent's Spell/Trap cards are returned to the hand.
+CC1-015,Void Reaper,CC1,CC1-015,,/card-game/assets/images/cards/CC1/CC1-015.png,Void,Boss Monster,Monster,9,3100,2600,
+CC1-016,Gravel Golem,CC1,CC1-016,,/card-game/assets/images/cards/CC1/CC1-016.png,Earth,Effect Monster,Monster,6,2200,2800,Cannot be destroyed by battle. When this card is attacked: your opponent takes the battle damage instead.
+CC1-017,Wind Blade,CC1,CC1-017,,/card-game/assets/images/cards/CC1/CC1-017.png,Wind,Equip Spell,Spell,,,,Equip to 1 Wind-type monster. It gains 400 ATK. When the equipped monster destroys an opponent's monster: draw 1 card.
+CC1-018,Freeze Frame,CC1,CC1-018,,/card-game/assets/images/cards/CC1/CC1-018.png,Water,Counter Trap,Trap,,,,"When a monster effect is activated: negate it. That monster cannot activate effects this turn."
+CC1-019,Magma Burst,CC1,CC1-019,,/card-game/assets/images/cards/CC1/CC1-019.png,Fire,Normal Trap,Trap,,,,"When a monster is Special Summoned: inflict 600 damage to your opponent."
+CC1-020,Void Contract,CC1,CC1-020,,/card-game/assets/images/cards/CC1/CC1-020.png,Void,Continuous Trap,Trap,,,,Once per turn: you may negate 1 monster's attack. If you do: that monster is removed from play.
+KH1-001,Prince of Blades,KH1,KH1-001,,/card-game/assets/images/cards/KH1/KH1-001.png,Light,Champion Card,Monster,7,2500,2000,
+KH1-001,Prince of Blades,KH1,KH1-001,(1),/card-game/assets/images/cards/KH1(1)/KH1-001.png,Light,Champion Card,Monster,7,2500,2000,
+KH1-002,Shadow Queen,KH1,KH1-002,,/card-game/assets/images/cards/KH1/KH1-002.png,dark,Boss Monster,Monster,8,2800,2300,
+KH1-002,Shadow Queen,KH1,KH1-002,(1),/card-game/assets/images/cards/KH1(1)/KH1-002.png,dark,Boss Monster,Monster,8,2800,2300,
+KH1-003,Iron Paladin,KH1,KH1-003,,/card-game/assets/images/cards/KH1/KH1-003.png,Light,Effect Monster,Monster,5,2100,2400,This card cannot be targeted by spell effects. Once per turn: you may change this card's battle position.
+KH1-003,Iron Paladin,KH1,KH1-003,(1),/card-game/assets/images/cards/KH1(1)/KH1-003.png,Light,Effect Monster,Monster,5,2100,2400,This card cannot be targeted by spell effects. Once per turn: you may change this card's battle position.
+KH1-004,Rogue Archer,KH1,KH1-004,,/card-game/assets/images/cards/KH1/KH1-004.png,Wind,Effect Monster,Monster,4,1800,1200,This card can attack your opponent directly if they control a monster in Defense Position.
+KH1-004,Rogue Archer,KH1,KH1-004,(1),/card-game/assets/images/cards/KH1(1)/KH1-004.png,Wind,Effect Monster,Monster,4,1800,1200,This card can attack your opponent directly if they control a monster in Defense Position.
+KH1-005,Mystic Healer,KH1,KH1-005,,/card-game/assets/images/cards/KH1/KH1-005.png,Light,Effect Monster,Monster,4,1200,1600,Once per turn: target 1 monster you control. It gains 500 DEF. If your LP is 2000 or less: gain 1000 LP instead.
+KH1-005,Mystic Healer,KH1,KH1-005,(1),/card-game/assets/images/cards/KH1(1)/KH1-005.png,Light,Effect Monster,Monster,4,1200,1600,Once per turn: target 1 monster you control. It gains 500 DEF. If your LP is 2000 or less: gain 1000 LP instead.
+KH1-006,Berserker King,KH1,KH1-006,,/card-game/assets/images/cards/KH1/KH1-006.png,Fire,Champion Card,Monster,8,3000,1000,This card gains 300 ATK for each monster destroyed by battle this game. Cannot be in Defense Position.
+KH1-007,Phantom Thief,KH1,KH1-007,,/card-game/assets/images/cards/KH1/KH1-007.png,Dark,Effect Monster,Monster,3,1400,1000,When this card destroys a monster by battle: add that card to your hand instead of sending it to the Graveyard.
+KH1-007,Phantom Thief,KH1,KH1-007,(1),/card-game/assets/images/cards/KH1(1)/KH1-007.png,Dark,Effect Monster,Monster,3,1400,1000,When this card destroys a monster by battle: add that card to your hand instead of sending it to the Graveyard.
+KH1-008,Crystal Seer,KH1,KH1-008,,/card-game/assets/images/cards/KH1/KH1-008.png,Light,Effect Monster,Monster,2,500,500,
+KH1-008,Crystal Seer,KH1,KH1-008,(1),/card-game/assets/images/cards/KH1(1)/KH1-008.png,Light,Effect Monster,Monster,2,500,500,
+KH1-009,War Banner,KH1,KH1-009,,/card-game/assets/images/cards/KH1/KH1-009.png,Neutral,Continuous Spell,Spell,,,,All Hero-type monsters gain 200 ATK. When a Hero monster destroys an opponent's monster: draw 1 card.
+KH1-010,Kingdom's Edge,KH1,KH1-010,,/card-game/assets/images/cards/KH1/KH1-010.png,Neutral,Equip Spell,Spell,,,,Equip to 1 Warrior-type monster. It gains 600 ATK. When the equipped monster is destroyed: special summon it back from the Graveyard with 0 ATK.
+KH1-011,Royal Decree,KH1,KH1-011,,/card-game/assets/images/cards/KH1/KH1-011.png,Light,Counter Trap,Trap,,,,"When your opponent would special summon a monster: negate the summon and destroy that card."
+KH1-012,Dragon Sovereign,KH1,KH1-012,,/card-game/assets/images/cards/KH1/KH1-012.png,Fire,Legend Card,Monster,10,3500,3000,
+KH1-013,Twin Blade Dancer,KH1,KH1-013,,/card-game/assets/images/cards/KH1/KH1-013.png,Wind,Fusion Monster,Monster,7,2700,2000,Rogue Archer + Phantom Thief. This card can attack twice per turn. When it attacks: the attack cannot be negated.
+KH1-014,Holy Fortress,KH1,KH1-014,,/card-game/assets/images/cards/KH1/KH1-014.png,Light,Fusion Monster,Monster,8,2400,3000,Iron Paladin + Mystic Healer. Once per turn: negate 1 card effect that targets a monster you control.
+KH1-015,Soul of the Kingdom,KH1,KH1-015,,/card-game/assets/images/cards/KH1/KH1-015.png,Light,Ritual Monster,Monster,9,3200,2800,
+KH1-016,Dark Usurper,KH1,KH1-016,,/card-game/assets/images/cards/KH1/KH1-016.png,DARK,Boss Monster,Monster,9,3300,2700,
+KH1-016,Dark Usurper,KH1,KH1-016,(1),/card-game/assets/images/cards/KH1(1)/KH1-016.png,DARK,Boss Monster,Monster,9,3300,2700,
+KH1-017,Shield of Ages,KH1,KH1-017,,/card-game/assets/images/cards/KH1/KH1-017.png,Light,Equip Spell,Spell,,,,Equip to 1 monster. It gains 800 DEF. While this card is equipped: the equipped monster cannot be destroyed by card effects.
+KH1-018,Traitor's Gambit,KH1,KH1-018,,/card-game/assets/images/cards/KH1/KH1-018.png,Dark,Normal Trap,Trap,,,,"Activate when an opponent's monster attacks. Take control of that monster until end of turn."
+KH1-019,Rise of Heroes,KH1,KH1-019,,/card-game/assets/images/cards/KH1/KH1-019.png,Light,Normal Spell,Spell,,,,Special summon up to 2 Hero-type monsters from your Graveyard. They cannot attack this turn.
+KH1-020,The Last Stand,KH1,KH1-020,,/card-game/assets/images/cards/KH1/KH1-020.png,Neutral,Continuous Trap,Trap,,,,When your LP reaches 1000 or less: all monsters you control gain 1000 ATK until end of turn.
+NAR-001,Chapter One,NAR,NAR-001,,/card-game/assets/images/cards/NAR/NAR-001.png,Neutral,Chain Card,Spell,,,,
+NAR-001,Chapter One,NAR,NAR-001,(1),/card-game/assets/images/cards/NAR(1)/NAR-001.png,Neutral,Chain Card,Spell,,,,
+NAR-002,Plot Twist,NAR,NAR-002,,/card-game/assets/images/cards/NAR/NAR-002.png,Neutral,Chain Card,Trap,,,,
+NAR-002,Plot Twist,NAR,NAR-002,(1),/card-game/assets/images/cards/NAR(1)/NAR-002.png,Neutral,Chain Card,Trap,,,,
+NAR-003,The Protagonist,NAR,NAR-003,,/card-game/assets/images/cards/NAR/NAR-003.png,Light,Effect Monster,Monster,6,2200,1800,
+NAR-003,The Protagonist,NAR,NAR-003,(1),/card-game/assets/images/cards/NAR(1)/NAR-003.png,Light,Effect Monster,Monster,6,2200,1800,
+NAR-004,The Antagonist,NAR,NAR-004,,/card-game/assets/images/cards/NAR/NAR-004.png,Dark,Boss Monster,Monster,8,2900,2400,
+NAR-004,The Antagonist,NAR,NAR-004,(1),/card-game/assets/images/cards/NAR(1)/NAR-004.png,Dark,Boss Monster,Monster,8,2900,2400,
+NAR-005,Foreshadow,NAR,NAR-005,,/card-game/assets/images/cards/NAR/NAR-005.png,Neutral,Normal Spell,Spell,,,,
+NAR-005,Foreshadow,NAR,NAR-005,(1),/card-game/assets/images/cards/NAR(1)/NAR-005.png,Neutral,Normal Spell,Spell,,,,
+NAR-006,The Mentor,NAR,NAR-006,,/card-game/assets/images/cards/NAR/NAR-006.png,Light,Support Card,Monster,4,1300,1800,Once per turn: you may look at the top 3 cards of your deck. Return them in any order.
+NAR-007,The Rival,NAR,NAR-007,,/card-game/assets/images/cards/NAR/NAR-007.png,Dark,Effect Monster,Monster,5,2000,1700,This card gains 200 ATK for each card in your opponent's hand.
+NAR-007,The Rival,NAR,NAR-007,(1),/card-game/assets/images/cards/NAR(1)/NAR-007.png,Dark,Effect Monster,Monster,5,2000,1700,This card gains 200 ATK for each card in your opponent's hand.
+NAR-008,Backstory,NAR,NAR-008,,/card-game/assets/images/cards/NAR/NAR-008.png,Neutral,Continuous Spell,Spell,,,,Once per turn: you may banish 1 card from your Graveyard to gain 300 LP.
+NAR-009,Climax Battle,NAR,NAR-009,,/card-game/assets/images/cards/NAR/NAR-009.png,Neutral,Normal Trap,Trap,,,,"When both players have 2000 LP or less: all monsters on the field gain 500 ATK until end of turn."
+NAR-009,Climax Battle,NAR,NAR-009,(1),/card-game/assets/images/cards/NAR(1)/NAR-009.png,Neutral,Normal Trap,Trap,,,,"When both players have 2000 LP or less: all monsters on the field gain 500 ATK until end of turn."
+NAR-010,The Reunion,NAR,NAR-010,,/card-game/assets/images/cards/NAR/NAR-010.png,Light,Normal Spell,Spell,,,,Special summon 1 monster from your Graveyard. It cannot attack this turn.
+NAR-011,Plot Armor,NAR,NAR-011,,/card-game/assets/images/cards/NAR/NAR-011.png,Light,Continuous Trap,Trap,,,,The first time each turn your monster would be destroyed by battle or card effect: it is not destroyed.
+NAR-011,Plot Armor,NAR,NAR-011,(1),/card-game/assets/images/cards/NAR(1)/NAR-011.png,Light,Continuous Trap,Trap,,,,The first time each turn your monster would be destroyed by battle or card effect: it is not destroyed.
+NAR-012,The Betrayal,NAR,NAR-012,,/card-game/assets/images/cards/NAR/NAR-012.png,Dark,Normal Trap,Trap,,,,"Activate when an opponent targets a card you control. Take control of 1 monster your opponent controls until end of turn."
+NAR-013,Narrative Loop,NAR,NAR-013,,/card-game/assets/images/cards/NAR/NAR-013.png,Neutral,Stack Card,Spell,,,,Place this card on the Chain Stack. Each time the chain resolves through this card: draw 1 card.
+NAR-014,Arc Finale,NAR,NAR-014,,/card-game/assets/images/cards/NAR/NAR-014.png,Neutral,Chain Card,Spell,,,,Can only be activated as Chain Link 3 or higher. Destroy all cards on the field. Both players draw 2 cards.
+NAR-015,Silent Chapter,NAR,NAR-015,,/card-game/assets/images/cards/NAR/NAR-015.png,Neutral,Normal Spell,Spell,,,,Neither player can activate card effects until your next Standby Phase.
+NAR-016,Destiny Rewrite,NAR,NAR-016,,/card-game/assets/images/cards/NAR/NAR-016.png,Light,Legend Card,Spell,,,,
+NAR-017,The Chosen One,NAR,NAR-017,,/card-game/assets/images/cards/NAR/NAR-017.png,Light,Legend Card,Monster,10,3500,3000,
+NAR-018,Endless Night,NAR,NAR-018,,/card-game/assets/images/cards/NAR/NAR-018.png,Void,Boss Monster,Monster,9,3200,3200,
+NAR-019,New Day,NAR,NAR-019,,/card-game/assets/images/cards/NAR/NAR-019.png,Light,Normal Spell,Spell,,,,Remove all counters from all cards on the field. Gain 500 LP for each counter removed.
+NAR-020,The Final Word,NAR,NAR-020,,/card-game/assets/images/cards/NAR/NAR-020.png,Neutral,Counter Trap,Trap,,,,"Can only be activated as Chain Link 4 or higher. Negate all other effects in the current chain."
