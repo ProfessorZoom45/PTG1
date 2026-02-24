@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PTG Card Game — Perfect Timing Gaming</title>
+  <style>
+    :root{--ptg-bg:#0a0a0f;--ptg-surface:#13131f;--ptg-surface2:#1c1c2e;--ptg-border:#2a2a4a;--ptg-gold:#d4af37;--ptg-gold-light:#f0d060;--ptg-blue:#4fc3f7;--ptg-green:#4caf50;--ptg-red:#f44336;--ptg-purple:#7c4dff;--ptg-text:#e8e8f0;--ptg-text-dim:#8888aa;--ptg-radius:10px;--ptg-glow:0 0 20px rgba(212,175,55,0.25);}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--ptg-bg);color:var(--ptg-text);font-family:'Segoe UI',Inter,system-ui,sans-serif;min-height:100vh;line-height:1.7;}
+    nav{background:linear-gradient(135deg,var(--ptg-surface),var(--ptg-surface2));border-bottom:2px solid var(--ptg-gold);padding:0 24px;display:flex;align-items:center;height:60px;position:sticky;top:0;z-index:100;}
+    .nav-logo{color:var(--ptg-gold);font-weight:bold;letter-spacing:3px;text-decoration:none;font-size:1.1rem;margin-right:28px;}
+    .nav-links{display:flex;gap:4px;overflow-x:auto;}
+    .nav-link{color:var(--ptg-text-dim);text-decoration:none;font-size:0.85rem;padding:6px 12px;border-radius:6px;transition:all 0.2s;white-space:nowrap;}
+    .nav-link:hover,.nav-link.active{background:rgba(212,175,55,0.12);color:var(--ptg-gold);}
+    nav .nav-cta{background:var(--ptg-gold);color:#000;font-weight:bold;padding:7px 16px;border-radius:6px;text-decoration:none;font-size:0.82rem;margin-left:auto;flex-shrink:0;}
+    .hero{background:linear-gradient(160deg,#080816,#141432 50%,#1a0a2e 100%);padding:80px 24px;text-align:center;border-bottom:1px solid var(--ptg-border);position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(124,77,255,0.12) 0%,transparent 70%);}
+    .hero-eyebrow{font-size:0.72rem;color:var(--ptg-purple);letter-spacing:4px;text-transform:uppercase;margin-bottom:12px;}
+    .hero h1{font-size:clamp(1.8rem,5vw,3.2rem);font-weight:900;margin-bottom:14px;}
+    .hero h1 .gold{color:var(--ptg-gold);} .hero h1 .purple{color:var(--ptg-purple);}
+    .hero p{color:var(--ptg-text-dim);font-size:1rem;max-width:600px;margin:0 auto 28px;}
+    .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+    .btn{display:inline-block;padding:11px 22px;border-radius:8px;border:1px solid var(--ptg-border);background:var(--ptg-surface2);color:var(--ptg-text);text-decoration:none;font-size:0.9rem;transition:all 0.2s;}
+    .btn:hover{border-color:var(--ptg-gold);color:var(--ptg-gold);}
+    .btn-gold{background:var(--ptg-gold);color:#000;font-weight:bold;border-color:var(--ptg-gold);}
+    .btn-gold:hover{background:var(--ptg-gold-light);color:#000;box-shadow:var(--ptg-glow);}
+    .btn-purple{background:transparent;border-color:var(--ptg-purple);color:var(--ptg-purple);}
+    .btn-purple:hover{background:rgba(124,77,255,0.12);}
+    .section{padding:60px 24px;max-width:1100px;margin:0 auto;}
+    .section-label{font-size:0.72rem;color:var(--ptg-gold);letter-spacing:4px;text-transform:uppercase;margin-bottom:10px;}
+    .section-title{font-size:clamp(1.4rem,3vw,2.1rem);font-weight:800;margin-bottom:12px;}
+    .section-desc{color:var(--ptg-text-dim);font-size:0.95rem;max-width:680px;margin-bottom:36px;}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:24px;}
+    .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
+    .card{background:var(--ptg-surface);border:1px solid var(--ptg-border);border-radius:var(--ptg-radius);padding:22px;transition:all 0.2s;}
+    .card:hover{border-color:var(--ptg-gold);box-shadow:var(--ptg-glow);transform:translateY(-2px);}
+    .card-purple:hover{border-color:var(--ptg-purple);box-shadow:0 0 20px rgba(124,77,255,0.25);}
+    /* Set cards */
+    .set-card{background:var(--ptg-surface);border:1px solid var(--ptg-border);border-radius:var(--ptg-radius);padding:0;overflow:hidden;transition:all 0.2s;}
+    .set-card:hover{transform:translateY(-4px);box-shadow:var(--ptg-glow);}
+    .set-banner{height:80px;display:flex;align-items:center;justify-content:center;font-size:2rem;}
+    .set-cbf{background:linear-gradient(135deg,#1a2a4a,#0d1a33);}
+    .set-cc1{background:linear-gradient(135deg,#1a3a1a,#0d2a0d);}
+    .set-kh1{background:linear-gradient(135deg,#3a1a1a,#2a0d0d);}
+    .set-nar{background:linear-gradient(135deg,#2a1a3a,#1a0d2a);}
+    .set-info{padding:18px;}
+    .set-code{font-size:0.7rem;letter-spacing:2px;color:var(--ptg-text-dim);margin-bottom:4px;text-transform:uppercase;}
+    .set-info h3{font-size:0.95rem;font-weight:700;margin-bottom:6px;}
+    .set-info p{font-size:0.82rem;color:var(--ptg-text-dim);margin-bottom:12px;}
+    .set-meta{display:flex;gap:10px;}
+    .meta-pill{font-size:0.68rem;padding:3px 8px;border-radius:12px;background:var(--ptg-surface2);border:1px solid var(--ptg-border);color:var(--ptg-text-dim);}
+    /* Card database search */
+    .search-bar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+    .search-input{flex:1;min-width:200px;background:var(--ptg-surface);border:1px solid var(--ptg-border);border-radius:8px;padding:10px 16px;color:var(--ptg-text);font-size:0.9rem;font-family:inherit;}
+    .search-input:focus{outline:none;border-color:var(--ptg-gold);}
+    .filter-select{background:var(--ptg-surface);border:1px solid var(--ptg-border);border-radius:8px;padding:10px 14px;color:var(--ptg-text);font-size:0.85rem;cursor:pointer;}
+    .filter-select:focus{outline:none;border-color:var(--ptg-gold);}
+    .card-db-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;}
+    .db-card{background:var(--ptg-surface);border:1px solid var(--ptg-border);border-radius:8px;padding:14px;cursor:pointer;transition:all 0.2s;}
+    .db-card:hover{border-color:var(--ptg-gold);box-shadow:var(--ptg-glow);}
+    .db-card-id{font-size:0.65rem;color:var(--ptg-text-dim);margin-bottom:4px;font-family:monospace;}
+    .db-card-name{font-size:0.85rem;font-weight:600;margin-bottom:4px;}
+    .db-card-type{font-size:0.7rem;color:var(--ptg-text-dim);margin-bottom:6px;}
+    .db-card-stats{font-size:0.78rem;color:var(--ptg-gold);font-family:monospace;}
+    .db-card-desc{font-size:0.72rem;color:var(--ptg-text-dim);margin-top:6px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .align-badge{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;}
+    .al-Light{background:#fff9c4;} .al-Dark{background:#6a1b9a;} .al-Fire{background:#bf360c;}
+    .al-Water{background:#0277bd;} .al-Earth{background:#558b2f;} .al-Wind{background:#00838f;}
+    .al-Void{background:#263238;} .al-Neutral{background:#546e7a;}
+    /* Rules quick-ref */
+    .rule-section{background:var(--ptg-surface);border:1px solid var(--ptg-border);border-radius:var(--ptg-radius);margin-bottom:16px;}
+    .rule-header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none;}
+    .rule-header h4{font-size:0.92rem;}
+    .rule-header span{color:var(--ptg-gold);}
+    .rule-body{padding:0 18px 16px;color:var(--ptg-text-dim);font-size:0.88rem;line-height:1.7;display:none;}
+    .rule-body.open{display:block;}
+    .rule-body code{background:var(--ptg-surface2);padding:2px 6px;border-radius:4px;font-family:monospace;font-size:0.82rem;color:var(--ptg-blue);}
+    footer{background:var(--ptg-surface);border-top:1px solid var(--ptg-border);padding:40px 24px;margin-top:60px;}
+    .footer-bottom{text-align:center;color:var(--ptg-text-dim);font-size:0.8rem;padding-top:20px;max-width:1100px;margin:0 auto;}
+    #loading{text-align:center;padding:40px;color:var(--ptg-text-dim);}
+    @media(max-width:768px){.nav-links{display:none;};}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">PTG</a>
+  <div class="nav-links">
+    <a href="/index.html" class="nav-link">Home</a>
+    <a href="/about/" class="nav-link">About</a>
+    <a href="/events/" class="nav-link">Events</a>
+    <a href="/card-game/" class="nav-link active">Card Game</a>
+    <a href="/card-game/prototype/hotseat.html" class="nav-link">&#9654; Play</a>
+    <a href="/community/zgtpi/" class="nav-link">ZGTPI</a>
+    <a href="/contact/" class="nav-link">Contact</a>
+  </div>
+  <a href="/signin.html" class="nav-cta">Sign In</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">PTG Original Card Game</div>
+  <h1><span class="gold">PTG</span> <span class="purple">CLASH</span></h1>
+  <p>A strategic card game with 80+ cards across 4 sets. Chain resolution, Fusion Summons, and deep strategy — built for the PTG community.</p>
+  <div class="hero-actions">
+    <a href="/card-game/prototype/hotseat.html" class="btn btn-gold">&#9654; Play Hot-Seat</a>
+    <a href="#card-database" class="btn btn-purple">Card Database</a>
+    <a href="#rules" class="btn">Rules &amp; Guide</a>
+  </div>
+</div>
+
+<!-- SETS -->
+<div class="section">
+  <div class="section-label">Card Sets</div>
+  <div class="section-title">4 Expansions, 80+ Cards</div>
+  <div class="section-desc">Each set introduces new archetypes, mechanics, and strategies. Start with CBB for beginner-friendly cards, then explore the rest.</div>
+  <div class="grid-4">
+    <div class="set-card">
+      <div class="set-banner set-cbf">&#128187;</div>
+      <div class="set-info">
+        <div class="set-code">CBB</div>
+        <h3>Cyber Battle Beginnings</h3>
+        <p>Starter set. Digital warriors, pixel creatures, and basic chain cards. Perfect for new players.</p>
+        <div class="set-meta"><span class="meta-pill">20 cards</span><span class="meta-pill">Beginner</span></div>
+      </div>
+    </div>
+    <div class="set-card">
+      <div class="set-banner set-cc1">&#127760;</div>
+      <div class="set-info">
+        <div class="set-code">CC1</div>
+        <h3>Core Cards Volume 1</h3>
+        <p>Elemental monsters — Fire, Water, Earth, Wind, Void. Fusion Summons introduced.</p>
+        <div class="set-meta"><span class="meta-pill">20 cards</span><span class="meta-pill">Intermediate</span></div>
+      </div>
+    </div>
+    <div class="set-card">
+      <div class="set-banner set-kh1">&#9876;&#65039;</div>
+      <div class="set-info">
+        <div class="set-code">KH1</div>
+        <h3>Kingdom Heroes Vol. 1</h3>
+        <p>Hero-type monsters, Champion and Legend Cards, powerful Kingdom spells and traps.</p>
+        <div class="set-meta"><span class="meta-pill">20 cards</span><span class="meta-pill">Advanced</span></div>
+      </div>
+    </div>
+    <div class="set-card">
+      <div class="set-banner set-nar">&#128218;</div>
+      <div class="set-info">
+        <div class="set-code">NAR</div>
+        <h3>Narration Arc</h3>
+        <p>Story-driven cards. Chain Cards, Stack Cards — deep chain interaction mechanics.</p>
+        <div class="set-meta"><span class="meta-pill">20 cards</span><span class="meta-pill">Expert</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD DATABASE -->
+<div id="card-database" style="background:var(--ptg-surface2);border-top:1px solid var(--ptg-border);border-bottom:1px solid var(--ptg-border);padding:60px 24px;">
+  <div class="section" style="padding:0;">
+    <div class="section-label">Database</div>
+    <div class="section-title">All Cards</div>
+    <div class="search-bar">
+      <input id="search-input" class="search-input" type="text" placeholder="Search by name or effect..." oninput="filterCards()">
+      <select id="filter-set" class="filter-select" onchange="filterCards()">
+        <option value="">All Sets</option>
+        <option value="CBB">CBB</option>
+        <option value="CC1">CC1</option>
+        <option value="KH1">KH1</option>
+        <option value="NAR">NAR</option>
+      </select>
+      <select id="filter-type" class="filter-select" onchange="filterCards()">
+        <option value="">All Types</option>
+        <option value="Monster">Monster</option>
+        <option value="Spell">Spell</option>
+        <option value="Trap">Trap</option>
+      </select>
+      <select id="filter-align" class="filter-select" onchange="filterCards()">
+        <option value="">All Alignments</option>
+        <option>Light</option><option>Dark</option><option>Fire</option>
+        <option>Water</option><option>Earth</option><option>Wind</option>
+        <option>Void</option><option>Neutral</option>
+      </select>
+    </div>
+    <div id="loading">Loading card database...</div>
+    <div id="card-db-grid" class="card-db-grid" style="display:none;"></div>
+    <div id="no-results" style="display:none;padding:30px;text-align:center;color:var(--ptg-text-dim);">No cards match your search.</div>
+  </div>
+</div>
+
+<!-- RULES -->
+<div id="rules" class="section">
+  <div class="section-label">How to Play</div>
+  <div class="section-title">Rules Quick Reference</div>
+  <div class="section-desc">The essentials you need to start playing PTG CLASH. For the full rulebook, see the Master Guide.</div>
+
+  <div class="rule-section">
+    <div class="rule-header" onclick="toggleRule(this)"><h4>&#9654; Basic Structure — How a Turn Works</h4><span>+</span></div>
+    <div class="rule-body">
+      Each turn has 6 phases: <code>Draw → Standby → Main 1 → Battle → Main 2 → End</code>
+      <br><br>
+      <strong>Draw Phase:</strong> Draw 1 card from your deck. If your deck runs out, you lose.<br>
+      <strong>Standby Phase:</strong> Trigger effects that say "During your Standby Phase."<br>
+      <strong>Main Phase 1:</strong> Normal Summon 1 monster (Level 1–4, no tribute needed), activate Spells, set Traps.<br>
+      <strong>Battle Phase:</strong> Declare attacks with your monsters. Each monster can only attack once per turn.<br>
+      <strong>Main Phase 2:</strong> Play additional Spells/Traps after battle. Cannot Normal Summon again.<br>
+      <strong>End Phase:</strong> Discard down to 10 cards if over hand limit. Resolve End Phase effects.
+    </div>
+  </div>
+
+  <div class="rule-section">
+    <div class="rule-header" onclick="toggleRule(this)"><h4>&#9654; Chain Resolution — LIFO Stack</h4><span>+</span></div>
+    <div class="rule-body">
+      When a card is activated, either player may respond by activating another card, creating a <strong>chain</strong>. Chains resolve in <strong>Last In, First Out (LIFO)</strong> order — the last card activated resolves first.
+      <br><br>
+      <strong>Chain Link 1 (CL1):</strong> The first card activated — resolves last.<br>
+      <strong>Chain Link 2 (CL2):</strong> Response — resolves second-to-last.<br>
+      <strong>Chain Link N (CLN):</strong> Resolves first.
+      <br><br>
+      <strong>Speed Rules:</strong> You can only chain a card with equal or higher Speed to the previous chain link.<br>
+      <code>Speed 1</code> = Normal Spells, Continuous effects<br>
+      <code>Speed 2</code> = Quick Spells, Normal Traps, Chain/Stack Cards<br>
+      <code>Speed 3</code> = Counter Traps only (can chain to anything)
+      <br><br>
+      <strong>Example:</strong> Player 1 activates a Normal Spell (CL1, Speed 1). Player 2 responds with a Counter Trap (CL2, Speed 3). The Counter Trap resolves first, negating the spell.
+    </div>
+  </div>
+
+  <div class="rule-section">
+    <div class="rule-header" onclick="toggleRule(this)"><h4>&#9654; Fusion Summons — 4 Types</h4><span>+</span></div>
+    <div class="rule-body">
+      Fusion Summons place a Fusion Monster from outside the game onto the field using specific materials.
+      <br><br>
+      <strong>Type A — Standard Fusion:</strong> Activate a Fusion Spell card. Send listed materials from hand or field. Place Fusion Monster on field. Most common type.<br><br>
+      <strong>Type B — Contact Fusion:</strong> No Fusion Spell needed. The materials on your field merge directly. Send them to the Graveyard, Special Summon the Fusion Monster.<br><br>
+      <strong>Type C — Ritual Fusion:</strong> Uses a Ritual Spell + specific Fusion Monster. Materials sent from hand or field. Specific tribute requirements apply.<br><br>
+      <strong>Type D — Graveyard Fusion:</strong> Uses a special Fusion Spell that targets materials in the Graveyard. Banish materials from GY, Fusion Summon the monster.<br><br>
+      <strong>Important:</strong> A Fusion Summon is a <em>Summon Action</em>, not an effect activation — it does not start a chain. However, effects triggered <em>by</em> the Fusion Summon (e.g. "When this card is Fusion Summoned: ...") go on the chain.
+    </div>
+  </div>
+
+  <div class="rule-section">
+    <div class="rule-header" onclick="toggleRule(this)"><h4>&#9654; Win Conditions</h4><span>+</span></div>
+    <div class="rule-body">
+      <strong>Life Points to 0:</strong> Reduce your opponent's LP from 8000 to 0 through battle damage or effect damage.<br><br>
+      <strong>Deck Out:</strong> If a player must draw a card but has no cards left in their deck, that player loses immediately.<br><br>
+      <strong>Effect-Based Win:</strong> Some Legend Cards and special effects specify an alternate win condition. These are rare and the conditions are clearly printed on the card.
+    </div>
+  </div>
+
+  <div class="rule-section">
+    <div class="rule-header" onclick="toggleRule(this)"><h4>&#9654; Deck Building Rules</h4><span>+</span></div>
+    <div class="rule-body">
+      <strong>Minimum deck size:</strong> 40 cards<br>
+      <strong>Maximum deck size:</strong> 60 cards (recommended: 40–45)<br>
+      <strong>Maximum copies per card:</strong> 3 (unless stated otherwise on the card)<br>
+      <strong>Legend Cards:</strong> 1 copy maximum per deck<br>
+      <strong>Fusion Monsters:</strong> Kept in the Extra Deck (not counted in the 40-card main deck)<br>
+      <strong>Starter Deck:</strong> A ready-to-play 40-card deck is available via the game engine. See the <a href="/card-game/prototype/hotseat.html" style="color:var(--ptg-gold);">Hot-Seat Prototype</a>.
+    </div>
+  </div>
+</div>
+
+<!-- PLAY CTA -->
+<div style="background:linear-gradient(135deg,rgba(124,77,255,0.12),rgba(212,175,55,0.08));border-top:1px solid var(--ptg-border);border-bottom:1px solid var(--ptg-border);padding:60px 24px;text-align:center;">
+  <div style="max-width:560px;margin:0 auto;">
+    <div style="font-size:0.72rem;color:var(--ptg-purple);letter-spacing:4px;text-transform:uppercase;margin-bottom:12px;">Ready to Duel?</div>
+    <h2 style="font-size:clamp(1.5rem,4vw,2.4rem);font-weight:900;margin-bottom:14px;">Play PTG CLASH Now</h2>
+    <p style="color:var(--ptg-text-dim);margin-bottom:28px;">Hot-seat mode: 2 players, 1 screen. Full chain resolution, real battle damage, end-screen stats. No account required.</p>
+    <a href="/card-game/prototype/hotseat.html" class="btn btn-gold" style="font-size:1rem;padding:14px 32px;">&#9654; Launch Hot-Seat Game</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-bottom">&copy; 2026 Perfect Timing Gaming &mdash; PTG Card Game</div>
+</footer>
+
+<script>
+let allCards = [];
+
+async function loadCards() {
+  try {
+    const resp = await fetch('/card-game/data/cards.json');
+    const data = await resp.json();
+    allCards = data.cards || [];
+  } catch(e) {
+    allCards = [];
+  }
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('card-db-grid').style.display = 'grid';
+  renderCards(allCards);
+}
+
+function renderCards(cards) {
+  const grid = document.getElementById('card-db-grid');
+  const noRes = document.getElementById('no-results');
+  if (!cards.length) { grid.innerHTML=''; noRes.style.display='block'; return; }
+  noRes.style.display = 'none';
+  grid.innerHTML = cards.map(c => {
+    const stats = c.type==='Monster' ? `${c.attack??'?'}/${c.defense??'?'}` : c.type;
+    return `<div class="db-card">
+      <div class="db-card-id">${c.card_id}</div>
+      <div class="db-card-name">
+        <span class="align-badge al-${c.alignment}"></span>${c.name}
+      </div>
+      <div class="db-card-type">${c.group_kind}</div>
+      <div class="db-card-stats">${stats}</div>
+      <div class="db-card-desc">${c.description||''}</div>
+    </div>`;
+  }).join('');
+}
+
+function filterCards() {
+  const q    = document.getElementById('search-input').value.toLowerCase();
+  const set  = document.getElementById('filter-set').value;
+  const type = document.getElementById('filter-type').value;
+  const aln  = document.getElementById('filter-align').value;
+  const filtered = allCards.filter(c =>
+    (!q    || c.name.toLowerCase().includes(q) || (c.description||'').toLowerCase().includes(q)) &&
+    (!set  || c.set === set) &&
+    (!type || c.type === type) &&
+    (!aln  || c.alignment === aln)
+  );
+  renderCards(filtered);
+}
+
+function toggleRule(header) {
+  const body = header.nextElementSibling;
+  const span = header.querySelector('span');
+  body.classList.toggle('open');
+  span.textContent = body.classList.contains('open') ? '−' : '+';
+}
+
+loadCards();
+</script>
+</body>
+</html>

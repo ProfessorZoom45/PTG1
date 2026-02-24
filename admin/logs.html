@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Logs — Perfect Timing Gaming</title>
+  <link rel="stylesheet" href="/assets/css/ptg-tokens.css">
+  <script src="/assets/js/ptg-auth.js" defer></script>
+</head>
+<body>
+<nav id="ptg-nav">
+  <a href="/index.html" class="ptg-logo">PTG</a>
+  <div class="ptg-nav-links">
+    <a href="/index.html"          class="ptg-nav-link">Home</a>
+    <a href="/ourstory.html"       class="ptg-nav-link">Our Story</a>
+    <a href="/events/index.html"   class="ptg-nav-link">Events</a>
+    <a href="/programs/index.html" class="ptg-nav-link">Programs</a>
+    <a href="/surveys/gaming-survey.html" class="ptg-nav-link">Survey</a>
+    <a href="/contact.html"        class="ptg-nav-link">Contact</a>
+  </div>
+  <a href="/members-login.html" class="ptg-nav-cta" id="ptg-login-btn">Sign In</a>
+  <button onclick="ptgLogout()" class="ptg-nav-cta btn-red" id="ptg-logout-btn" style="display:none;border:none;cursor:pointer;">Sign Out</button>
+</nav>
+<div class="ptg-hero">
+  <div class="ptg-hero-eyebrow"><span class="status-tag tag-admin">ADMIN-ONLY</span></div>
+  <h1>&#128196; System Logs</h1>
+  <p>Attempt logs, security events, and member activity logs.</p>
+</div>
+<div class="ptg-section">
+  <div class="ptg-alert alert-info" style="max-width:680px;">
+    <strong>This page is scaffolded and ready for content.</strong>
+    Status: <code>ADMIN-ONLY</code> — Connect your Cloudflare Worker / KV / DO backend to activate full functionality.
+  </div>
+  <p style="color:var(--ptg-text-dim);font-size:0.9rem;max-width:680px;line-height:1.7;">
+    Attempt logs, security events, and member activity logs. This page will load fast on mobile and PS5 browser. Fonts and color tokens are frozen from
+    <code>/assets/css/ptg-tokens.css</code>. All navigation and auth logic comes from <code>/assets/js/ptg-auth.js</code>.
+    No inline styles or overrides — keep it canonical.
+  </p>
+</div>
+<footer id="ptg-footer">
+  <div class="ptg-footer-grid">
+    <div class="ptg-footer-col"><h4>PTG</h4>
+      <p style="font-size:0.8rem;color:var(--ptg-text-dim);line-height:1.5;">Perfect Timing Gaming — community-first.</p>
+      <p style="font-size:0.75rem;color:var(--ptg-text-muted);margin-top:6px;">Logged in as: <span id="ptg-footer-user" style="display:none;color:var(--ptg-gold);"></span></p>
+    </div>
+    <div class="ptg-footer-col"><h4>Public</h4>
+      <a href="/index.html">Home</a><a href="/ourstory.html">Our Story</a>
+      <a href="/rules.html">Rules</a><a href="/sponsors.html">Sponsors</a>
+      <a href="/contact.html">Contact</a><a href="/sitemap.html">Site Map</a>
+    </div>
+    <div class="ptg-footer-col"><h4>Programs</h4>
+      <a href="/programs/index.html">All Programs</a>
+      <a href="/programs/youth.html">Youth</a>
+      <a href="/programs/tournaments.html">Tournaments</a>
+      <a href="/programs/learning.html">Learning</a>
+      <a href="/programs/repair.html">Repair</a>
+    </div>
+    <div class="ptg-footer-col"><h4>Legal</h4>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/accessibility.html">Accessibility</a>
+    </div>
+  </div>
+  <div class="ptg-footer-bottom">&copy; 2026 Perfect Timing Gaming &mdash; <a href="mailto:changethewrld@outlook.com" style="color:var(--ptg-text-muted);">changethewrld@outlook.com</a></div>
+</footer>
+<script>document.addEventListener('DOMContentLoaded',function(){PTGAuth.requireAdmin();});</script>
+</body>
+</html>

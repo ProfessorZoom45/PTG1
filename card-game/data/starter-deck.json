@@ -1,0 +1,289 @@
+{
+  "deck_name": "PTG Starter Deck — Perfect Timing",
+  "deck_type": "Starter",
+  "format": "Standard",
+  "total_cards": 40,
+  "description": "A balanced 40-card tutorial deck featuring simple effects from CBB, CC1, KH1, and NAR sets. Ideal for learning chain resolution, battle mechanics, and basic spell/trap timing.",
+  "cards": [
+    {
+      "slot": 1,
+      "card_id": "CBB-001",
+      "name": "Pixel Warrior",
+      "group_kind": "Normal Monster",
+      "type": "Monster"
+    },
+    {
+      "slot": 2,
+      "card_id": "CBB-002",
+      "name": "Byte Mage",
+      "group_kind": "Effect Monster",
+      "type": "Monster"
+    },
+    {
+      "slot": 3,
+      "card_id": "CBB-001",
+      "name": "Pixel Warrior",
+      "group_kind": "Normal Monster",
+      "type": "Monster"
+    },
+    {
+      "slot": 4,
+      "card_id": "CBB-002",
+      "name": "Byte Mage",
+      "group_kind": "Effect Monster",
+      "type": "Monster"
+    },
+    {
+      "slot": 5,
+      "card_id": "CBB-009",
+      "name": "Loop Sprite",
+      "group_kind": "Effect Monster",
+      "type": "Monster"
+    },
+    {
+      "slot": 6,
+      "card_id": "CBB-011",
+      "name": "Pixel Knight",
+      "group_kind": "Normal Monster",
+      "type": "Monster"
+    },
+    {
+      "slot": 7,
+      "card_id": "CBB-011",
+      "name": "Pixel Knight",
+      "group_kind": "Normal Monster",
+      "type": "Monster"
+    },
+    {
+      "slot": 8,
+      "card_id": "CBB-012",
+      "name": "Data Drone",
+      "group_kind": "Effect Monster",
+      "type": "Monster"
+    },
+    {
+      "slot": 9,
+      "card_id": "CBB-020",
+      "name": "Digital Sage",
+      "group_kind": "Effect Monster",
+      "type": "Monster"
+    },
+    {
+      "slot": 10,
+      "card_id": "CBB-020",
+      "name": "Digital Sage",
+      "group_kind": "Effect Monster",
+      "type": "Monster"
+    },
+    {
+      "slot": 11,
+      "card_id": "CC1-001",
+      "name": "Void Stalker",
+      "group_kind": "Effect Monster",
+      "type": "Monster"
+    },
+    {
+      "slot": 12,
+      "card_id": "CC1-002",
+      "name": "Flame Dancer",
+      "group_kind": "Effect Monster",
+      "type": "Monster"
+    },
+    {
+      "slot": 13,
+      "card_id": "CC1-003",
+      "name": "Tide Turner",
+      "group_kind": "Effect Monster",
+      "type": "Monster"
+    },
+    {
+      "slot": 14,
+      "card_id": "CC1-004",
+      "name": "Stone Sentinel",
+      "group_kind": "Normal Monster",
+      "type": "Monster"
+    },
+    {
+      "slot": 15,
+      "card_id": "CC1-005",
+      "name": "Gale Striker",
+      "group_kind": "Effect Monster",
+      "type": "Monster"
+    },
+    {
+      "slot": 16,
+      "card_id": "KH1-003",
+      "name": "Iron Paladin",
+      "group_kind": "Effect Monster",
+      "type": "Monster"
+    },
+    {
+      "slot": 17,
+      "card_id": "KH1-004",
+      "name": "Rogue Archer",
+      "group_kind": "Effect Monster",
+      "type": "Monster"
+    },
+    {
+      "slot": 18,
+      "card_id": "KH1-005",
+      "name": "Mystic Healer",
+      "group_kind": "Effect Monster",
+      "type": "Monster"
+    },
+    {
+      "slot": 19,
+      "card_id": "KH1-006",
+      "name": "Berserker King",
+      "group_kind": "Champion Card",
+      "type": "Monster"
+    },
+    {
+      "slot": 20,
+      "card_id": "NAR-006",
+      "name": "The Mentor",
+      "group_kind": "Support Card",
+      "type": "Monster"
+    },
+    {
+      "slot": 21,
+      "card_id": "CBB-004",
+      "name": "Code Rush",
+      "group_kind": "Normal Spell",
+      "type": "Spell"
+    },
+    {
+      "slot": 22,
+      "card_id": "CBB-004",
+      "name": "Code Rush",
+      "group_kind": "Normal Spell",
+      "type": "Spell"
+    },
+    {
+      "slot": 23,
+      "card_id": "CBB-007",
+      "name": "Sync Strike",
+      "group_kind": "Quick Spell",
+      "type": "Spell"
+    },
+    {
+      "slot": 24,
+      "card_id": "CBB-016",
+      "name": "Cache Clear",
+      "group_kind": "Normal Spell",
+      "type": "Spell"
+    },
+    {
+      "slot": 25,
+      "card_id": "CC1-006",
+      "name": "Soul Burn",
+      "group_kind": "Normal Spell",
+      "type": "Spell"
+    },
+    {
+      "slot": 26,
+      "card_id": "CC1-007",
+      "name": "Healing Springs",
+      "group_kind": "Continuous Spell",
+      "type": "Spell"
+    },
+    {
+      "slot": 27,
+      "card_id": "CC1-017",
+      "name": "Wind Blade",
+      "group_kind": "Equip Spell",
+      "type": "Spell"
+    },
+    {
+      "slot": 28,
+      "card_id": "KH1-009",
+      "name": "War Banner",
+      "group_kind": "Continuous Spell",
+      "type": "Spell"
+    },
+    {
+      "slot": 29,
+      "card_id": "KH1-010",
+      "name": "Kingdom's Edge",
+      "group_kind": "Equip Spell",
+      "type": "Spell"
+    },
+    {
+      "slot": 30,
+      "card_id": "KH1-019",
+      "name": "Rise of Heroes",
+      "group_kind": "Normal Spell",
+      "type": "Spell"
+    },
+    {
+      "slot": 31,
+      "card_id": "NAR-008",
+      "name": "Backstory",
+      "group_kind": "Continuous Spell",
+      "type": "Spell"
+    },
+    {
+      "slot": 32,
+      "card_id": "NAR-010",
+      "name": "The Reunion",
+      "group_kind": "Normal Spell",
+      "type": "Spell"
+    },
+    {
+      "slot": 33,
+      "card_id": "CBB-003",
+      "name": "Data Shield",
+      "group_kind": "Normal Trap",
+      "type": "Trap"
+    },
+    {
+      "slot": 34,
+      "card_id": "CBB-003",
+      "name": "Data Shield",
+      "group_kind": "Normal Trap",
+      "type": "Trap"
+    },
+    {
+      "slot": 35,
+      "card_id": "CBB-010",
+      "name": "Error Handler",
+      "group_kind": "Counter Trap",
+      "type": "Trap"
+    },
+    {
+      "slot": 36,
+      "card_id": "CC1-018",
+      "name": "Freeze Frame",
+      "group_kind": "Counter Trap",
+      "type": "Trap"
+    },
+    {
+      "slot": 37,
+      "card_id": "CC1-019",
+      "name": "Magma Burst",
+      "group_kind": "Normal Trap",
+      "type": "Trap"
+    },
+    {
+      "slot": 38,
+      "card_id": "KH1-011",
+      "name": "Royal Decree",
+      "group_kind": "Counter Trap",
+      "type": "Trap"
+    },
+    {
+      "slot": 39,
+      "card_id": "KH1-020",
+      "name": "The Last Stand",
+      "group_kind": "Continuous Trap",
+      "type": "Trap"
+    },
+    {
+      "slot": 40,
+      "card_id": "NAR-011",
+      "name": "Plot Armor",
+      "group_kind": "Continuous Trap",
+      "type": "Trap"
+    }
+  ]
+}

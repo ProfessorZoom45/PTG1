@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Perfect Timing Gaming</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    :root {
+      --ptg-bg:#0a0a0f;--ptg-surface:#13131f;--ptg-surface2:#1c1c2e;--ptg-border:#2a2a4a;
+      --ptg-gold:#d4af37;--ptg-gold-light:#f0d060;--ptg-blue:#4fc3f7;--ptg-green:#4caf50;
+      --ptg-red:#f44336;--ptg-purple:#7c4dff;--ptg-text:#e8e8f0;--ptg-text-dim:#8888aa;
+      --ptg-font-body:'Segoe UI',Inter,system-ui,sans-serif;--ptg-radius:10px;
+      --ptg-glow:0 0 20px rgba(212,175,55,0.25);--ptg-max-width:1100px;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--ptg-bg);color:var(--ptg-text);font-family:var(--ptg-font-body);min-height:100vh;line-height:1.7;}
+    nav{background:linear-gradient(135deg,var(--ptg-surface),var(--ptg-surface2));border-bottom:2px solid var(--ptg-gold);padding:0 24px;display:flex;align-items:center;height:60px;position:sticky;top:0;z-index:100;}
+    .nav-logo{color:var(--ptg-gold);font-weight:bold;letter-spacing:3px;text-decoration:none;font-size:1.1rem;margin-right:28px;}
+    .nav-links{display:flex;gap:4px;overflow-x:auto;}
+    .nav-link{color:var(--ptg-text-dim);text-decoration:none;font-size:0.85rem;padding:6px 12px;border-radius:6px;transition:all 0.2s;white-space:nowrap;}
+    .nav-link:hover,.nav-link.active{background:rgba(212,175,55,0.12);color:var(--ptg-gold);}
+    nav .nav-cta{background:var(--ptg-gold);color:#000;font-weight:bold;padding:7px 16px;border-radius:6px;text-decoration:none;font-size:0.82rem;margin-left:auto;flex-shrink:0;}
+    .hero{background:linear-gradient(160deg,#0d0d1f,#1a1a3a 60%,#0d0d1f);padding:80px 24px;text-align:center;border-bottom:1px solid var(--ptg-border);}
+    .hero-eyebrow{font-size:0.72rem;color:var(--ptg-gold);letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;}
+    .hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;margin-bottom:16px;}
+    .hero h1 span{color:var(--ptg-gold);}
+    .hero p{color:var(--ptg-text-dim);font-size:1.1rem;max-width:620px;margin:0 auto 28px;}
+    .section{padding:64px 24px;max-width:var(--ptg-max-width);margin:0 auto;}
+    .section-label{font-size:0.72rem;color:var(--ptg-gold);letter-spacing:4px;text-transform:uppercase;margin-bottom:10px;}
+    .section-title{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;margin-bottom:14px;}
+    .section-desc{color:var(--ptg-text-dim);font-size:1rem;max-width:680px;margin-bottom:40px;}
+    .card{background:var(--ptg-surface);border:1px solid var(--ptg-border);border-radius:var(--ptg-radius);padding:24px;transition:all 0.2s;}
+    .card:hover{border-color:var(--ptg-gold);box-shadow:var(--ptg-glow);transform:translateY(-2px);}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:28px;align-items:start;}
+    .icon{font-size:2rem;margin-bottom:12px;}
+    .card h3{font-size:1rem;font-weight:700;margin-bottom:10px;}
+    .card p{color:var(--ptg-text-dim);font-size:0.9rem;}
+    .timeline{position:relative;padding-left:28px;}
+    .timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--ptg-border);}
+    .tl-item{position:relative;margin-bottom:32px;}
+    .tl-dot{position:absolute;left:-24px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--ptg-gold);border:2px solid var(--ptg-bg);}
+    .tl-date{font-size:0.75rem;color:var(--ptg-gold);letter-spacing:1px;margin-bottom:4px;text-transform:uppercase;}
+    .tl-title{font-weight:700;margin-bottom:6px;}
+    .tl-desc{color:var(--ptg-text-dim);font-size:0.9rem;}
+    .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:48px;}
+    .stat-box{background:var(--ptg-surface);border:1px solid var(--ptg-border);border-radius:var(--ptg-radius);padding:20px;text-align:center;}
+    .stat-num{font-size:2.2rem;font-weight:900;color:var(--ptg-gold);display:block;}
+    .stat-lbl{font-size:0.8rem;color:var(--ptg-text-dim);margin-top:4px;}
+    .team-card{display:flex;align-items:flex-start;gap:16px;}
+    .team-avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--ptg-gold),var(--ptg-surface2));display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+    .team-info h4{font-weight:700;margin-bottom:4px;}
+    .team-info .role{font-size:0.78rem;color:var(--ptg-gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+    .team-info p{font-size:0.85rem;color:var(--ptg-text-dim);}
+    .values-list{list-style:none;}
+    .values-list li{padding:12px 0;border-bottom:1px solid var(--ptg-border);display:flex;gap:12px;align-items:flex-start;}
+    .values-list li:last-child{border-bottom:none;}
+    .val-icon{color:var(--ptg-gold);font-size:1.1rem;margin-top:2px;flex-shrink:0;}
+    .val-text h4{font-weight:600;margin-bottom:4px;}
+    .val-text p{color:var(--ptg-text-dim);font-size:0.88rem;}
+    footer{background:var(--ptg-surface);border-top:1px solid var(--ptg-border);padding:40px 24px;margin-top:60px;}
+    .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px;max-width:var(--ptg-max-width);margin:0 auto 28px;}
+    .footer-col h4{color:var(--ptg-gold);font-size:0.85rem;margin-bottom:12px;}
+    .footer-col a{display:block;color:var(--ptg-text-dim);text-decoration:none;font-size:0.85rem;margin-bottom:8px;}
+    .footer-col a:hover{color:var(--ptg-text);}
+    .footer-bottom{text-align:center;color:var(--ptg-text-dim);font-size:0.8rem;border-top:1px solid var(--ptg-border);padding-top:20px;max-width:var(--ptg-max-width);margin:0 auto;}
+    @media(max-width:768px){.nav-links{display:none;}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">PTG</a>
+  <div class="nav-links">
+    <a href="/index.html" class="nav-link">Home</a>
+    <a href="/about/" class="nav-link active">About</a>
+    <a href="/lounge.html" class="nav-link">Lounge</a>
+    <a href="/services.html" class="nav-link">Services</a>
+    <a href="/events/" class="nav-link">Events</a>
+    <a href="/card-game/" class="nav-link">Card Game</a>
+    <a href="/community/zgtpi/" class="nav-link">ZGTPI</a>
+    <a href="/contact/" class="nav-link">Contact</a>
+  </div>
+  <a href="/signin.html" class="nav-cta">Sign In</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">Our Story</div>
+  <h1>About <span>Perfect Timing</span><br>Gaming</h1>
+  <p>Born from a love of games, community, and the belief that everyone deserves a place to play.</p>
+</div>
+
+<div class="section">
+  <div class="stats-row">
+    <div class="stat-box"><span class="stat-num">2026</span><div class="stat-lbl">Founded</div></div>
+    <div class="stat-box"><span class="stat-num">7</span><div class="stat-lbl">Core Roles</div></div>
+    <div class="stat-box"><span class="stat-num">80+</span><div class="stat-lbl">Card Game Cards</div></div>
+    <div class="stat-box"><span class="stat-num">∞</span><div class="stat-lbl">Community Members</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="section-label">Mission</div>
+      <div class="section-title">Why PTG Exists</div>
+      <div class="section-desc">Perfect Timing Gaming is not just a gaming lounge — it is a deliberate, structured community built on the idea that gaming at its best brings people together, teaches problem-solving, builds leadership, and creates lasting bonds. We exist to be the third place: not home, not work, but somewhere you actually want to be.</div>
+      <p style="color:var(--ptg-text-dim);font-size:0.95rem;">Our vision is a space where a 13-year-old discovering their first trading card game sits next to a 35-year-old tournament veteran, and both leave with something. Where teens learn to code through card game engine workshops. Where the community decides what happens next.</p>
+    </div>
+    <div>
+      <div class="section-label">Values</div>
+      <div class="section-title">What We Stand For</div>
+      <ul class="values-list">
+        <li><div class="val-icon">&#9733;</div><div class="val-text"><h4>Community First</h4><p>Every decision is filtered through one question: does this serve the community?</p></div></li>
+        <li><div class="val-icon">&#128218;</div><div class="val-text"><h4>Education Through Play</h4><p>Games teach strategy, math, reading comprehension, social skills. We take that seriously.</p></div></li>
+        <li><div class="val-icon">&#128296;</div><div class="val-text"><h4>Build, Don't Just Play</h4><p>We empower members to create: card designs, code, events, content.</p></div></li>
+        <li><div class="val-icon">&#127775;</div><div class="val-text"><h4>Perfect Timing</h4><p>The right move at the right moment — in games and in life — is a skill worth developing.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div style="background:var(--ptg-surface);border-top:1px solid var(--ptg-border);border-bottom:1px solid var(--ptg-border);padding:60px 24px;">
+  <div class="section" style="padding:0;">
+    <div class="section-label">Milestones</div>
+    <div class="section-title">Our Timeline</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Early 2026</div>
+        <div class="tl-title">PTG Founded</div>
+        <div class="tl-desc">Perfect Timing Gaming is conceived as a community-first gaming lounge. The vision: a space where everyone has a role and belongs.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Feb 2026</div>
+        <div class="tl-title">Role System Launched</div>
+        <div class="tl-desc">The 7-role structure (CEO, GM, OPS, COMM, TECH, CASH, MEMBER) goes live with the Role Quiz app.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Feb 2026</div>
+        <div class="tl-title">PTG Card Game — Phase 1</div>
+        <div class="tl-desc">First 80 cards across 4 sets (CBB, CC1, KH1, NAR) designed. Hot-seat prototype built. Chain resolution engine documented.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2026 Q2</div>
+        <div class="tl-title">ZGTPI Program Launch</div>
+        <div class="tl-desc">The Zoom Gaming Teen Programming Initiative officially opens: teens learn coding through card game development workshops.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2026 Q3</div>
+        <div class="tl-title">Physical Lounge Opens</div>
+        <div class="tl-desc">The first PTG physical location opens its doors to the community.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">Team</div>
+  <div class="section-title">The Roles That Run PTG</div>
+  <div class="section-desc">PTG uses a structured role system so everyone knows their purpose. Roles are assigned through the Role Quiz, not hierarchy.</div>
+  <div class="grid-3">
+    <div class="card team-card"><div class="team-avatar">&#128081;</div><div class="team-info"><h4>CEO</h4><div class="role">Vision Holder</div><p>Protects the mission, sets the direction, champions community-first decisions.</p></div></div>
+    <div class="card team-card"><div class="team-avatar">&#129517;</div><div class="team-info"><h4>GM</h4><div class="role">Floor Commander</div><p>Day-to-day operations, conflict resolution, community atmosphere.</p></div></div>
+    <div class="card team-card"><div class="team-avatar">&#128296;</div><div class="team-info"><h4>OPS</h4><div class="role">Systems Lead</div><p>Standards, logistics, equipment, processes. Keeps the machine running.</p></div></div>
+    <div class="card team-card"><div class="team-avatar">&#127881;</div><div class="team-info"><h4>COMM</h4><div class="role">Events Lead</div><p>Community events, tournaments, outreach, social media presence.</p></div></div>
+    <div class="card team-card"><div class="team-avatar">&#127909;</div><div class="team-info"><h4>TECH</h4><div class="role">Media Lead</div><p>Stream production, web tools, card game engine, tech infrastructure.</p></div></div>
+    <div class="card team-card"><div class="team-avatar">&#129534;</div><div class="team-info"><h4>CASH</h4><div class="role">Front Desk</div><p>Member check-in, payments, customer experience, first impression.</p></div></div>
+    <div class="card team-card"><div class="team-avatar">&#128377;</div><div class="team-info"><h4>MEMBER</h4><div class="role">Culture Carrier</div><p>The heart of PTG. Members make the community what it is.</p></div></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><h4>PTG</h4><p style="font-size:0.82rem;color:var(--ptg-text-dim);">A community-first gaming lounge.</p></div>
+    <div class="footer-col"><h4>Explore</h4><a href="/about/">About</a><a href="/lounge.html">Lounge</a><a href="/events/">Events</a><a href="/shop/">Shop</a></div>
+    <div class="footer-col"><h4>Play</h4><a href="/card-game/">Card Game</a><a href="/apps/role-quiz/">Role Quiz</a><a href="/gaming-survey/">Gaming Survey</a></div>
+    <div class="footer-col"><h4>Community</h4><a href="/community/zgtpi/">ZGTPI</a><a href="/member-portal/">Members</a><a href="/contact/">Contact</a></div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 Perfect Timing Gaming &mdash; changethewrld@outlook.com</div>
+</footer>
+
+</body>
+</html>

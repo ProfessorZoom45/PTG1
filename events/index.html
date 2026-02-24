@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events — Perfect Timing Gaming</title>
+  <style>
+    :root{--ptg-bg:#0a0a0f;--ptg-surface:#13131f;--ptg-surface2:#1c1c2e;--ptg-border:#2a2a4a;--ptg-gold:#d4af37;--ptg-gold-light:#f0d060;--ptg-blue:#4fc3f7;--ptg-green:#4caf50;--ptg-red:#f44336;--ptg-purple:#7c4dff;--ptg-text:#e8e8f0;--ptg-text-dim:#8888aa;--ptg-radius:10px;--ptg-glow:0 0 20px rgba(212,175,55,0.25);}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--ptg-bg);color:var(--ptg-text);font-family:'Segoe UI',Inter,system-ui,sans-serif;min-height:100vh;line-height:1.7;}
+    nav{background:linear-gradient(135deg,var(--ptg-surface),var(--ptg-surface2));border-bottom:2px solid var(--ptg-gold);padding:0 24px;display:flex;align-items:center;height:60px;position:sticky;top:0;z-index:100;}
+    .nav-logo{color:var(--ptg-gold);font-weight:bold;letter-spacing:3px;text-decoration:none;font-size:1.1rem;margin-right:28px;}
+    .nav-links{display:flex;gap:4px;overflow-x:auto;}
+    .nav-link{color:var(--ptg-text-dim);text-decoration:none;font-size:0.85rem;padding:6px 12px;border-radius:6px;transition:all 0.2s;white-space:nowrap;}
+    .nav-link:hover,.nav-link.active{background:rgba(212,175,55,0.12);color:var(--ptg-gold);}
+    nav .nav-cta{background:var(--ptg-gold);color:#000;font-weight:bold;padding:7px 16px;border-radius:6px;text-decoration:none;font-size:0.82rem;margin-left:auto;flex-shrink:0;}
+    .hero{background:linear-gradient(160deg,#0d0d1f,#1a1a3a 60%,#0d0d1f);padding:70px 24px;text-align:center;border-bottom:1px solid var(--ptg-border);}
+    .hero-eyebrow{font-size:0.72rem;color:var(--ptg-gold);letter-spacing:4px;text-transform:uppercase;margin-bottom:12px;}
+    .hero h1{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;margin-bottom:14px;}
+    .hero h1 span{color:var(--ptg-gold);}
+    .hero p{color:var(--ptg-text-dim);font-size:1rem;max-width:560px;margin:0 auto;}
+    .section{padding:60px 24px;max-width:1100px;margin:0 auto;}
+    .section-label{font-size:0.72rem;color:var(--ptg-gold);letter-spacing:4px;text-transform:uppercase;margin-bottom:10px;}
+    .section-title{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:12px;}
+    .events-grid{display:grid;gap:20px;margin-top:24px;}
+    .event-card{background:var(--ptg-surface);border:1px solid var(--ptg-border);border-radius:var(--ptg-radius);padding:24px;display:grid;grid-template-columns:80px 1fr auto;gap:16px;align-items:start;transition:all 0.2s;}
+    .event-card:hover{border-color:var(--ptg-gold);box-shadow:var(--ptg-glow);}
+    .event-date{background:var(--ptg-surface2);border:1px solid var(--ptg-border);border-radius:8px;padding:10px;text-align:center;}
+    .ev-month{font-size:0.65rem;color:var(--ptg-gold);text-transform:uppercase;letter-spacing:1px;}
+    .ev-day{font-size:1.6rem;font-weight:900;line-height:1;}
+    .event-info h3{font-size:1rem;font-weight:700;margin-bottom:6px;}
+    .event-info p{color:var(--ptg-text-dim);font-size:0.88rem;margin-bottom:8px;}
+    .event-tags{display:flex;gap:6px;flex-wrap:wrap;}
+    .tag{font-size:0.7rem;padding:3px 9px;border-radius:20px;border:1px solid var(--ptg-border);color:var(--ptg-text-dim);}
+    .tag-card{border-color:rgba(79,195,247,0.4);color:var(--ptg-blue);}
+    .tag-lan{border-color:rgba(124,77,255,0.4);color:var(--ptg-purple);}
+    .tag-workshop{border-color:rgba(76,175,80,0.4);color:var(--ptg-green);}
+    .event-action a{background:var(--ptg-gold);color:#000;padding:8px 16px;border-radius:6px;text-decoration:none;font-size:0.82rem;font-weight:bold;white-space:nowrap;}
+    .event-action a:hover{background:var(--ptg-gold-light);}
+    .event-card.past{opacity:0.6;}
+    .event-card.past .event-date{border-color:var(--ptg-text-dim);}
+    .category-tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;}
+    .tab{padding:7px 16px;border-radius:20px;border:1px solid var(--ptg-border);background:transparent;color:var(--ptg-text-dim);cursor:pointer;font-size:0.85rem;transition:all 0.2s;}
+    .tab:hover,.tab.active{background:rgba(212,175,55,0.12);border-color:var(--ptg-gold);color:var(--ptg-gold);}
+    .coming-soon-banner{background:linear-gradient(135deg,rgba(212,175,55,0.1),rgba(212,175,55,0.05));border:1px solid rgba(212,175,55,0.3);border-radius:var(--ptg-radius);padding:24px;text-align:center;margin:40px 0;}
+    .coming-soon-banner h3{color:var(--ptg-gold);margin-bottom:8px;}
+    .coming-soon-banner p{color:var(--ptg-text-dim);font-size:0.9rem;}
+    footer{background:var(--ptg-surface);border-top:1px solid var(--ptg-border);padding:40px 24px;margin-top:60px;}
+    .footer-bottom{text-align:center;color:var(--ptg-text-dim);font-size:0.8rem;padding-top:20px;max-width:1100px;margin:0 auto;}
+    @media(max-width:768px){.nav-links{display:none;}.event-card{grid-template-columns:1fr;}.event-action{margin-top:8px;}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">PTG</a>
+  <div class="nav-links">
+    <a href="/index.html" class="nav-link">Home</a>
+    <a href="/about/" class="nav-link">About</a>
+    <a href="/events/" class="nav-link active">Events</a>
+    <a href="/card-game/" class="nav-link">Card Game</a>
+    <a href="/community/zgtpi/" class="nav-link">ZGTPI</a>
+    <a href="/contact/" class="nav-link">Contact</a>
+  </div>
+  <a href="/signin.html" class="nav-cta">Sign In</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">Community Events</div>
+  <h1>What's <span>Happening</span> at PTG</h1>
+  <p>Tournaments, LAN parties, card game launches, workshops, and more. Something for everyone, every week.</p>
+</div>
+
+<div class="section">
+  <div class="section-label">Upcoming</div>
+  <div class="section-title">Events Calendar</div>
+
+  <div class="category-tabs">
+    <button class="tab active">All Events</button>
+    <button class="tab">Card Game</button>
+    <button class="tab">LAN Parties</button>
+    <button class="tab">Workshops</button>
+    <button class="tab">ZGTPI</button>
+  </div>
+
+  <div class="events-grid">
+    <div class="event-card">
+      <div class="event-date"><div class="ev-month">Mar</div><div class="ev-day">8</div></div>
+      <div class="event-info">
+        <h3>PTG Card Game — Launch Tournament</h3>
+        <p>The first official PTG Card Game tournament. All 80 cards legal. Starter decks provided for new players. Entry fee goes back to community prize pool.</p>
+        <div class="event-tags">
+          <span class="tag tag-card">Card Game</span>
+          <span class="tag">Tournament</span>
+          <span class="tag">All Skill Levels</span>
+        </div>
+      </div>
+      <div class="event-action"><a href="/contact/">Register</a></div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-date"><div class="ev-month">Mar</div><div class="ev-day">15</div></div>
+      <div class="event-info">
+        <h3>ZGTPI Coding Workshop — Session 1</h3>
+        <p>Teens (ages 13–19) learn JavaScript basics by building card game features. No experience needed. Free attendance for ZGTPI members.</p>
+        <div class="event-tags">
+          <span class="tag tag-workshop">Workshop</span>
+          <span class="tag">Teen Program</span>
+          <span class="tag">Free</span>
+        </div>
+      </div>
+      <div class="event-action"><a href="/community/zgtpi/">Learn More</a></div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-date"><div class="ev-month">Mar</div><div class="ev-day">22</div></div>
+      <div class="event-info">
+        <h3>Saturday LAN Party — Console Edition</h3>
+        <p>Bring your controllers. PS5, Switch, and retro consoles set up for a full-day gaming session. Food, music, and community vibes included.</p>
+        <div class="event-tags">
+          <span class="tag tag-lan">LAN</span>
+          <span class="tag">Console</span>
+          <span class="tag">All Ages</span>
+        </div>
+      </div>
+      <div class="event-action"><a href="/contact/">Register</a></div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-date"><div class="ev-month">Apr</div><div class="ev-day">5</div></div>
+      <div class="event-info">
+        <h3>PTG Card Game — CC1 Expansion Drop</h3>
+        <p>The Core Cards Volume 1 expansion officially drops. 20 new cards. Sealed deck event. Chase rares revealed live.</p>
+        <div class="event-tags">
+          <span class="tag tag-card">Card Game</span>
+          <span class="tag">Sealed Event</span>
+          <span class="tag">New Set</span>
+        </div>
+      </div>
+      <div class="event-action"><a href="/card-game/">Card Info</a></div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-date"><div class="ev-month">Apr</div><div class="ev-day">19</div></div>
+      <div class="event-info">
+        <h3>ZGTPI Showcase — Student Card Designs</h3>
+        <p>ZGTPI program participants present their original card designs and the code they wrote to make them playable in the game engine.</p>
+        <div class="event-tags">
+          <span class="tag tag-workshop">Showcase</span>
+          <span class="tag">ZGTPI</span>
+          <span class="tag">Teen Program</span>
+        </div>
+      </div>
+      <div class="event-action"><a href="/community/zgtpi/">Details</a></div>
+    </div>
+  </div>
+
+  <div class="coming-soon-banner">
+    <h3>More Events Coming Soon</h3>
+    <p>Weekly events are being planned. Sign up for the newsletter or check back often. All events posted 2 weeks in advance.</p>
+    <br>
+    <a href="/contact/" style="background:var(--ptg-gold);color:#000;padding:10px 24px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:0.9rem;">Get Notified</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-bottom">&copy; 2026 Perfect Timing Gaming &mdash; Events &mdash; changethewrld@outlook.com</div>
+</footer>
+</body>
+</html>

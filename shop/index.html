@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Perfect Timing Gaming</title>
+  <style>
+    :root{--ptg-bg:#0a0a0f;--ptg-surface:#13131f;--ptg-surface2:#1c1c2e;--ptg-border:#2a2a4a;--ptg-gold:#d4af37;--ptg-blue:#4fc3f7;--ptg-green:#4caf50;--ptg-red:#f44336;--ptg-text:#e8e8f0;--ptg-text-dim:#8888aa;--ptg-radius:10px;--ptg-glow:0 0 20px rgba(212,175,55,0.25);}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--ptg-bg);color:var(--ptg-text);font-family:'Segoe UI',Inter,system-ui,sans-serif;min-height:100vh;line-height:1.7;}
+    nav{background:linear-gradient(135deg,var(--ptg-surface),var(--ptg-surface2));border-bottom:2px solid var(--ptg-gold);padding:0 24px;display:flex;align-items:center;height:60px;position:sticky;top:0;z-index:100;}
+    .nav-logo{color:var(--ptg-gold);font-weight:bold;letter-spacing:3px;text-decoration:none;font-size:1.1rem;margin-right:28px;}
+    .nav-links{display:flex;gap:4px;overflow-x:auto;}
+    .nav-link{color:var(--ptg-text-dim);text-decoration:none;font-size:0.85rem;padding:6px 12px;border-radius:6px;transition:all 0.2s;white-space:nowrap;}
+    .nav-link:hover,.nav-link.active{background:rgba(212,175,55,0.12);color:var(--ptg-gold);}
+    nav .nav-cta{background:var(--ptg-gold);color:#000;font-weight:bold;padding:7px 16px;border-radius:6px;text-decoration:none;font-size:0.82rem;margin-left:auto;flex-shrink:0;}
+    .hero{background:linear-gradient(160deg,#0d0d1f,#1a1a3a 60%,#0d0d1f);padding:70px 24px;text-align:center;border-bottom:1px solid var(--ptg-border);}
+    .hero-eyebrow{font-size:0.72rem;color:var(--ptg-gold);letter-spacing:4px;text-transform:uppercase;margin-bottom:12px;}
+    .hero h1{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;margin-bottom:14px;}
+    .hero h1 span{color:var(--ptg-gold);}
+    .hero p{color:var(--ptg-text-dim);font-size:1rem;max-width:540px;margin:0 auto;}
+    .section{padding:60px 24px;max-width:1100px;margin:0 auto;}
+    .section-label{font-size:0.72rem;color:var(--ptg-gold);letter-spacing:4px;text-transform:uppercase;margin-bottom:10px;}
+    .section-title{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:12px;}
+    .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;}
+    .product-card{background:var(--ptg-surface);border:1px solid var(--ptg-border);border-radius:var(--ptg-radius);overflow:hidden;transition:all 0.2s;}
+    .product-card:hover{transform:translateY(-4px);box-shadow:var(--ptg-glow);}
+    .product-img{height:160px;background:var(--ptg-surface2);display:flex;align-items:center;justify-content:center;font-size:3rem;border-bottom:1px solid var(--ptg-border);}
+    .product-body{padding:16px;}
+    .product-badge{display:inline-block;font-size:0.65rem;padding:2px 8px;border-radius:12px;margin-bottom:8px;}
+    .badge-new{background:rgba(76,175,80,0.15);color:var(--ptg-green);border:1px solid rgba(76,175,80,0.3);}
+    .badge-coming{background:rgba(212,175,55,0.15);color:var(--ptg-gold);border:1px solid rgba(212,175,55,0.3);}
+    .badge-free{background:rgba(79,195,247,0.15);color:var(--ptg-blue);border:1px solid rgba(79,195,247,0.3);}
+    .product-name{font-weight:700;font-size:0.95rem;margin-bottom:6px;}
+    .product-desc{font-size:0.82rem;color:var(--ptg-text-dim);margin-bottom:12px;line-height:1.5;}
+    .product-price{font-size:1.1rem;font-weight:900;color:var(--ptg-gold);margin-bottom:12px;}
+    .product-price.free{color:var(--ptg-green);}
+    .btn-add{background:var(--ptg-gold);color:#000;font-weight:bold;border:none;padding:8px 0;border-radius:6px;cursor:pointer;font-size:0.85rem;width:100%;font-family:inherit;transition:all 0.2s;}
+    .btn-add:hover{background:#f0d060;}
+    .btn-notify{background:transparent;color:var(--ptg-text-dim);border:1px solid var(--ptg-border);padding:8px 0;border-radius:6px;cursor:pointer;font-size:0.85rem;width:100%;font-family:inherit;transition:all 0.2s;}
+    .btn-notify:hover{border-color:var(--ptg-gold);color:var(--ptg-gold);}
+    .coming-soon-shop{background:linear-gradient(135deg,rgba(212,175,55,0.08),rgba(212,175,55,0.03));border:1px dashed rgba(212,175,55,0.3);border-radius:var(--ptg-radius);padding:32px;text-align:center;margin-top:40px;}
+    footer{background:var(--ptg-surface);border-top:1px solid var(--ptg-border);padding:40px 24px;margin-top:60px;}
+    .footer-bottom{text-align:center;color:var(--ptg-text-dim);font-size:0.8rem;padding-top:20px;max-width:1100px;margin:0 auto;}
+    @media(max-width:768px){.nav-links{display:none;};}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">PTG</a>
+  <div class="nav-links">
+    <a href="/index.html" class="nav-link">Home</a>
+    <a href="/about/" class="nav-link">About</a>
+    <a href="/card-game/" class="nav-link">Card Game</a>
+    <a href="/events/" class="nav-link">Events</a>
+    <a href="/shop/" class="nav-link active">Shop</a>
+    <a href="/contact/" class="nav-link">Contact</a>
+  </div>
+  <a href="/signin.html" class="nav-cta">Sign In</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">PTG Store</div>
+  <h1>The PTG <span>Shop</span></h1>
+  <p>Card game downloads, merch, event tickets, and more. Community-priced. Always fair.</p>
+</div>
+
+<div class="section">
+  <div class="section-label">Digital Products</div>
+  <div class="section-title">Free Downloads</div>
+  <div class="shop-grid">
+    <div class="product-card">
+      <div class="product-img">&#127377;</div>
+      <div class="product-body">
+        <span class="product-badge badge-free">FREE</span>
+        <div class="product-name">PTG Starter Deck — JSON</div>
+        <div class="product-desc">The official 40-card starter deck in JSON format. Ready to load into the PTG game engine.</div>
+        <div class="product-price free">Free</div>
+        <a href="/card-game/data/starter-deck.json" download class="btn-add" style="display:block;text-align:center;text-decoration:none;">Download</a>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">&#128202;</div>
+      <div class="product-body">
+        <span class="product-badge badge-free">FREE</span>
+        <div class="product-name">Full Card Database — JSON</div>
+        <div class="product-desc">All 80 cards across CBB, CC1, KH1, NAR sets. Build your own app with our card data.</div>
+        <div class="product-price free">Free</div>
+        <a href="/card-game/data/cards.json" download class="btn-add" style="display:block;text-align:center;text-decoration:none;">Download</a>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">&#128217;</div>
+      <div class="product-body">
+        <span class="product-badge badge-free">FREE</span>
+        <div class="product-name">PTG Master Rulebook — PDF</div>
+        <div class="product-desc">Complete rules, chain resolution guide, Fusion Summon classification, and card design principles.</div>
+        <div class="product-price free">Free</div>
+        <a href="/docs/MASTER_GUIDE.md" class="btn-add" style="display:block;text-align:center;text-decoration:none;">View Guide</a>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:48px;">
+    <div class="section-label">Merch &amp; Physical</div>
+    <div class="section-title">Coming Soon</div>
+  </div>
+  <div class="shop-grid">
+    <div class="product-card">
+      <div class="product-img">&#128084;</div>
+      <div class="product-body">
+        <span class="product-badge badge-coming">COMING SOON</span>
+        <div class="product-name">PTG CLASH Card Pack — CBB Set</div>
+        <div class="product-desc">Physical card pack. 15 cards, 1 guaranteed rare, 1 foil. Cyber Battle Beginnings set.</div>
+        <div class="product-price">$7.99</div>
+        <button class="btn-notify">Notify Me When Available</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">&#128083;</div>
+      <div class="product-body">
+        <span class="product-badge badge-coming">COMING SOON</span>
+        <div class="product-name">PTG Starter Box</div>
+        <div class="product-desc">40-card physical starter deck + quick reference guide + PTG card sleeves. Tournament-ready.</div>
+        <div class="product-price">$19.99</div>
+        <button class="btn-notify">Notify Me When Available</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">&#128248;</div>
+      <div class="product-body">
+        <span class="product-badge badge-coming">COMING SOON</span>
+        <div class="product-name">PTG Branded Hoodie</div>
+        <div class="product-desc">PTG gold logo on black. "Perfect Timing" on the back. Community-priced. Pre-order opens Q3 2026.</div>
+        <div class="product-price">$32.00</div>
+        <button class="btn-notify">Notify Me When Available</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">&#127941;</div>
+      <div class="product-body">
+        <span class="product-badge badge-coming">COMING SOON</span>
+        <div class="product-name">Tournament Entry Tickets</div>
+        <div class="product-desc">Digital + physical entry tickets for PTG tournament events. Prize pool guaranteed from entry fees.</div>
+        <div class="product-price">$5.00 – $15.00</div>
+        <button class="btn-notify">Notify Me When Available</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="coming-soon-shop">
+    <h3 style="color:var(--ptg-gold);margin-bottom:10px;">Full Shop Opening Q3 2026</h3>
+    <p style="color:var(--ptg-text-dim);margin-bottom:20px;">Physical products and a full shopping cart are coming with the lounge launch. Digital downloads are available now. Join our notification list to be first to know.</p>
+    <a href="/contact/" style="background:var(--ptg-gold);color:#000;padding:10px 24px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:0.9rem;">Get Shop Launch Notification</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-bottom">&copy; 2026 Perfect Timing Gaming &mdash; Shop &mdash; changethewrld@outlook.com</div>
+</footer>
+</body>
+</html>
